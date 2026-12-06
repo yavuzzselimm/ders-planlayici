@@ -1,0 +1,23 @@
+# Bağımlılıklar ve derleme çıktısı
+node_modules
+dist
+dist-ssr
+
+# Loglar
+*.log
+npm-debug.log*
+
+# Ortam değişkenleri (bu projede gerekmez, yine de güvenlik için)
+.env
+.env.*
+
+# Editör ve işletim sistemi dosyaları
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.local
+CLAUDE.md
+
+# Claude Code yerel ayarları
+.claude/
