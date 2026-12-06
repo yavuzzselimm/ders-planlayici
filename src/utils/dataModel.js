@@ -55,8 +55,77 @@ export function validateCourse({ name, color, examDate }) {
   return errors
 }
 
+// ---------- Konular (Aşama 2) ----------
+
+export const MAX_TOPIC_TITLE_LENGTH = 80
+export const MAX_TOPIC_HOURS = 100
+
+// Zorluk seviyeleri. Rozet sınıfları burada TAM yazılı; Tailwind derlerken bunları görebilsin
+// diye `bg-${renk}-100` gibi birleştirme yapmıyoruz (CLAUDE.md §11).
+export const DIFFICULTY_LEVELS = [
+  { value: 1, label: 'Kolay', badgeClass: 'bg-emerald-100 text-emerald-800' },
+  { value: 2, label: 'Orta', badgeClass: 'bg-amber-100 text-amber-800' },
+  { value: 3, label: 'Zor', badgeClass: 'bg-red-100 text-red-800' },
+]
+
+export function getDifficulty(value) {
+  return DIFFICULTY_LEVELS.find((level) => level.value === value) ?? DIFFICULTY_LEVELS[1]
+}
+
+export function createTopic({ title, difficulty, estimatedHours }) {
+  return { id: generateId(), title, done: false, difficulty, estimatedHours }
+}
+
+// estimatedHours burada sayı olarak beklenir (form metni Number'a çevirip gönderir).
+export function validateTopic({ title, difficulty, estimatedHours }) {
+  const errors = {}
+  const trimmedTitle = (title ?? '').trim()
+
+  if (!trimmedTitle) errors.title = 'Konu adı boş olamaz.'
+  else if (trimmedTitle.length > MAX_TOPIC_TITLE_LENGTH)
+    errors.title = `Konu adı en fazla ${MAX_TOPIC_TITLE_LENGTH} karakter olabilir.`
+
+  if (!DIFFICULTY_LEVELS.some((level) => level.value === difficulty))
+    errors.difficulty = 'Bir zorluk seç.'
+
+  if (!Number.isFinite(estimatedHours) || estimatedHours <= 0)
+    errors.estimatedHours = 'Süre 0’dan büyük bir sayı olmalı.'
+  else if (estimatedHours > MAX_TOPIC_HOURS)
+    errors.estimatedHours = `Süre en fazla ${MAX_TOPIC_HOURS} saat olabilir.`
+
+  return errors
+}
+
+// 4.5 -> "4,5 sa" (Türkçede ondalık ayırıcı virgül)
+export function formatHours(hours) {
+  return `${hours.toLocaleString('tr-TR')} sa`
+}
+
+// İlerleme konu SAYISINA göre hesaplanır: 4 konudan 1'i bittiyse %25.
+export function getCourseProgress(course) {
+  const total = course.topics.length
+  const done = course.topics.filter((topic) => topic.done).length
+  const percent = total === 0 ? 0 : Math.round((done / total) * 100)
+  return { done, total, percent }
+}
+
+// ---------- LocalStorage verisini güvenli hale getirme ----------
+
 function isObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
+
+function normalizeTopic(topic) {
+  if (!isObject(topic) || typeof topic.id !== 'string' || typeof topic.title !== 'string') {
+    return null
+  }
+  const hours = Number(topic.estimatedHours)
+  return {
+    ...topic,
+    done: topic.done === true,
+    difficulty: getDifficulty(topic.difficulty).value,
+    estimatedHours: Number.isFinite(hours) && hours > 0 ? hours : 1,
+  }
 }
 
 // Tek bir dersi eksik alanlara karşı tamamlar; kullanılamayacak kadar bozuksa null döner.
@@ -68,7 +137,7 @@ function normalizeCourse(course) {
     ...course,
     color: HEX_COLOR_PATTERN.test(course.color ?? '') ? course.color : COURSE_COLORS[0].value,
     examDate: typeof course.examDate === 'string' ? course.examDate : '',
-    topics: Array.isArray(course.topics) ? course.topics : [],
+    topics: Array.isArray(course.topics) ? course.topics.map(normalizeTopic).filter(Boolean) : [],
   }
 }
 

@@ -1,46 +1,67 @@
-import { useRef, useState } from 'react'
-import CourseForm from './components/CourseForm'
-import CourseList from './components/CourseList'
-import EmptyState from './components/EmptyState'
+import { useState } from 'react'
+import CourseDetail from './pages/CourseDetail'
+import Courses from './pages/Courses'
 import { useLocalStorage } from './hooks/useLocalStorage'
-import { STORAGE_KEY, createCourse, createEmptyData, normalizeData } from './utils/dataModel'
+import { STORAGE_KEY, createCourse, createEmptyData, createTopic, normalizeData } from './utils/dataModel'
 
 export default function App() {
   // Tüm uygulama verisi tek bir state'te ve tek bir LocalStorage anahtarında (CLAUDE.md §5).
   const [data, setData] = useLocalStorage(STORAGE_KEY, createEmptyData, normalizeData)
-  const [editingId, setEditingId] = useState(null)
-  const formSectionRef = useRef(null)
+  // Router henüz yok (Aşama 6'da opsiyonel): açık olan dersin id'si varsa detay ekranını gösteriyoruz.
+  const [openCourseId, setOpenCourseId] = useState(null)
+  const openCourse = data.courses.find((course) => course.id === openCourseId) ?? null
 
-  // Düzenlenen dersi id'den buluyoruz; ders silinirse otomatik olarak null olur.
-  const editingCourse = data.courses.find((course) => course.id === editingId) ?? null
-
-  function handleSubmit(values) {
-    if (editingCourse) {
-      // Sadece form alanlarını güncelle; topics gibi diğer alanlar korunur.
-      setData((prev) => ({
-        ...prev,
-        courses: prev.courses.map((course) =>
-          course.id === editingCourse.id ? { ...course, ...values } : course,
-        ),
-      }))
-      setEditingId(null)
-    } else {
-      setData((prev) => ({ ...prev, courses: [...prev.courses, createCourse(values)] }))
-    }
+  // --- Yardımcılar: state'i asla doğrudan değiştirmiyoruz, her seferinde yeni dizi/nesne üretiyoruz ---
+  function updateCourse(courseId, updater) {
+    setData((prev) => ({
+      ...prev,
+      courses: prev.courses.map((course) => (course.id === courseId ? updater(course) : course)),
+    }))
   }
 
-  function handleEdit(id) {
-    setEditingId(id)
-    // Mobilde form sayfanın üstünde kalıyor; kullanıcıyı oraya götür.
-    formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  function updateTopics(courseId, updater) {
+    updateCourse(courseId, (course) => ({ ...course, topics: updater(course.topics) }))
   }
 
-  function handleDelete(id) {
-    setData((prev) => ({ ...prev, courses: prev.courses.filter((course) => course.id !== id) }))
-    if (editingId === id) setEditingId(null)
+  // --- Ders işlemleri ---
+  function addCourse(values) {
+    setData((prev) => ({ ...prev, courses: [...prev.courses, createCourse(values)] }))
   }
 
-  const courseCount = data.courses.length
+  function editCourse(courseId, values) {
+    // Sadece form alanlarını güncelle; topics gibi diğer alanlar korunur.
+    updateCourse(courseId, (course) => ({ ...course, ...values }))
+  }
+
+  function deleteCourse(courseId) {
+    setData((prev) => ({ ...prev, courses: prev.courses.filter((course) => course.id !== courseId) }))
+  }
+
+  function openCourseDetail(courseId) {
+    setOpenCourseId(courseId)
+    window.scrollTo({ top: 0 })
+  }
+
+  // --- Konu işlemleri (açık olan ders üzerinde) ---
+  function addTopic(values) {
+    updateTopics(openCourseId, (topics) => [...topics, createTopic(values)])
+  }
+
+  function toggleTopic(topicId) {
+    updateTopics(openCourseId, (topics) =>
+      topics.map((topic) => (topic.id === topicId ? { ...topic, done: !topic.done } : topic)),
+    )
+  }
+
+  function editTopic(topicId, values) {
+    updateTopics(openCourseId, (topics) =>
+      topics.map((topic) => (topic.id === topicId ? { ...topic, ...values } : topic)),
+    )
+  }
+
+  function deleteTopic(topicId) {
+    updateTopics(openCourseId, (topics) => topics.filter((topic) => topic.id !== topicId))
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -53,42 +74,25 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-5xl gap-6 px-4 py-6 lg:grid-cols-[340px_1fr]">
-        <section
-          ref={formSectionRef}
-          aria-label="Ders formu"
-          className="h-fit scroll-mt-4 rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200 lg:sticky lg:top-6"
-        >
-          <CourseForm
-            key={editingCourse?.id ?? 'new'}
-            initialCourse={editingCourse}
-            onSubmit={handleSubmit}
-            onCancel={() => setEditingId(null)}
+      <main>
+        {openCourse ? (
+          <CourseDetail
+            course={openCourse}
+            onBack={() => setOpenCourseId(null)}
+            onAddTopic={addTopic}
+            onToggleTopic={toggleTopic}
+            onUpdateTopic={editTopic}
+            onDeleteTopic={deleteTopic}
           />
-        </section>
-
-        <section aria-labelledby="courses-heading">
-          <div className="mb-4 flex items-baseline justify-between">
-            <h2 id="courses-heading" className="text-lg font-semibold text-slate-800">
-              Derslerim
-            </h2>
-            <span className="text-sm text-slate-500">{courseCount} ders</span>
-          </div>
-
-          {courseCount === 0 ? (
-            <EmptyState
-              title="Henüz ders yok"
-              description="Formu kullanarak ilk dersini ekle; sınav tarihini de girmeyi unutma."
-            />
-          ) : (
-            <CourseList
-              courses={data.courses}
-              editingId={editingId}
-              onEdit={handleEdit}
-              onDelete={handleDelete}
-            />
-          )}
-        </section>
+        ) : (
+          <Courses
+            courses={data.courses}
+            onAdd={addCourse}
+            onUpdate={editCourse}
+            onDelete={deleteCourse}
+            onOpen={openCourseDetail}
+          />
+        )}
       </main>
     </div>
   )
