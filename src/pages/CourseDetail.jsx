@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import ConfirmDialog from '../components/ConfirmDialog'
 import CountdownBadge from '../components/CountdownBadge'
 import ProgressRing from '../components/ProgressRing'
 import TopicForm from '../components/TopicForm'
@@ -24,6 +26,9 @@ export default function CourseDetail({
     .reduce((sum, topic) => sum + topic.estimatedHours, 0)
 
   const textColor = getContrastText(course.color)
+  // Silinmek üzere onay bekleyen konu; null = onay penceresi kapalı.
+  const [deletingTopicId, setDeletingTopicId] = useState(null)
+  const deletingTopic = course.topics.find((topic) => topic.id === deletingTopicId) ?? null
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
@@ -89,9 +94,22 @@ export default function CourseDetail({
           color={course.color}
           onToggle={onToggleTopic}
           onUpdate={onUpdateTopic}
-          onDelete={onDeleteTopic}
+          onDelete={setDeletingTopicId}
         />
       </section>
+
+      <ConfirmDialog
+        open={deletingTopic !== null}
+        title="Konu silinsin mi?"
+        message={
+          deletingTopic && `“${deletingTopic.title}” konusu silinecek. Bu işlem geri alınamaz.`
+        }
+        onConfirm={() => {
+          onDeleteTopic(deletingTopicId)
+          setDeletingTopicId(null)
+        }}
+        onCancel={() => setDeletingTopicId(null)}
+      />
     </div>
   )
 }

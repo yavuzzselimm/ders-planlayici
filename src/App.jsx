@@ -10,6 +10,8 @@ import WeeklyPlan from './pages/WeeklyPlan'
 export default function App() {
   // Tüm ders/konu verisi ve onu değiştiren fonksiyonlar (LocalStorage'a otomatik kaydedilir).
   const {
+    data,
+    replaceAllData,
     courses,
     addCourse,
     editCourse,
@@ -82,6 +84,8 @@ export default function App() {
             onUpdate={editCourse}
             onDelete={deleteCourse}
             onOpen={openCourseDetail}
+            data={data}
+            onRestore={replaceAllData}
           />
         )
       default:

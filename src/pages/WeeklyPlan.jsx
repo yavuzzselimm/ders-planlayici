@@ -34,7 +34,7 @@ export default function WeeklyPlan({ courses, onToggleTopic, onOpenCourse, onGoT
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <header>
-        <h1 className="text-3xl font-extrabold text-slate-900">Haftalık plan</h1>
+        <h2 className="text-3xl font-extrabold text-slate-900">Haftalık plan</h2>
         <p className="mt-1 text-slate-500">
           Plan sınav tarihlerine göre kuruldu: her sınavdan önceki gün sadece o derse ayrılır, diğer
           günlerde konular sınava kadar eşit tempoyla yayılır ve dersler karışık çalışılır. Aynı
@@ -59,12 +59,12 @@ export default function WeeklyPlan({ courses, onToggleTopic, onOpenCourse, onGoT
               className={`${card} ${index === 0 ? 'outline-2 outline-indigo-400' : ''}`}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="text-lg font-bold text-slate-900 capitalize">
+                <h3 className="text-lg font-bold text-slate-900 capitalize">
                   {dayTitle(index, day.date)}
                   <span className="ml-2 text-sm font-medium text-slate-500 normal-case">
                     {day.date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}
                   </span>
-                </h2>
+                </h3>
                 {total > 0 && (
                   <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
                     {done}/{total} görev · {formatHours(hours)}

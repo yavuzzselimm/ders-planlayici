@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react'
+import BackupPanel from '../components/BackupPanel'
+import ConfirmDialog from '../components/ConfirmDialog'
 import CourseForm from '../components/CourseForm'
 import CourseList from '../components/CourseList'
 import EmptyState from '../components/EmptyState'
@@ -6,12 +8,15 @@ import { card } from '../utils/styles'
 
 // Dersler ekranı: solda ders formu, sağda ders kartları.
 // Hangi dersin düzenlendiği sadece bu ekranı ilgilendirdiği için editingId burada tutulur.
-export default function Courses({ courses, onAdd, onUpdate, onDelete, onOpen }) {
+export default function Courses({ courses, onAdd, onUpdate, onDelete, onOpen, data, onRestore }) {
   const [editingId, setEditingId] = useState(null)
+  // Silinmek üzere onay bekleyen ders (onay penceresi bunu gösterir); null = pencere kapalı.
+  const [deletingId, setDeletingId] = useState(null)
   const formSectionRef = useRef(null)
 
   // Düzenlenen dersi id'den buluyoruz; ders silinirse otomatik olarak null olur.
   const editingCourse = courses.find((course) => course.id === editingId) ?? null
+  const deletingCourse = courses.find((course) => course.id === deletingId) ?? null
 
   function handleSubmit(values) {
     if (editingCourse) {
@@ -28,9 +33,11 @@ export default function Courses({ courses, onAdd, onUpdate, onDelete, onOpen }) 
     formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  function handleDelete(id) {
-    onDelete(id)
-    if (editingId === id) setEditingId(null)
+  // "Sil"e basınca hemen silmiyoruz; önce onay penceresini açıyoruz.
+  function confirmDelete() {
+    onDelete(deletingId)
+    if (editingId === deletingId) setEditingId(null)
+    setDeletingId(null)
   }
 
   return (
@@ -71,11 +78,26 @@ export default function Courses({ courses, onAdd, onUpdate, onDelete, onOpen }) 
             courses={courses}
             editingId={editingId}
             onEdit={handleEdit}
-            onDelete={handleDelete}
+            onDelete={setDeletingId}
             onOpen={onOpen}
           />
         )}
+
+        <div className="mt-6">
+          <BackupPanel data={data} onRestore={onRestore} />
+        </div>
       </section>
+
+      <ConfirmDialog
+        open={deletingCourse !== null}
+        title="Ders silinsin mi?"
+        message={
+          deletingCourse &&
+          `“${deletingCourse.name}” dersi ve ${deletingCourse.topics.length} konusu kalıcı olarak silinecek. Bu işlem geri alınamaz.`
+        }
+        onConfirm={confirmDelete}
+        onCancel={() => setDeletingId(null)}
+      />
     </div>
   )
 }

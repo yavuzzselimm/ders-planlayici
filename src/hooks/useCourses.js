@@ -74,7 +74,15 @@ export function useCourses() {
     updateTopics(courseId, (topics) => topics.filter((topic) => topic.id !== topicId))
   }
 
+  // --- Yedekleme ---
+  // Tüm veriyi yedekten gelenle değiştirir (veri önceden parseBackup ile kontrol edilmiş olmalı).
+  function replaceAllData(newData) {
+    setData(newData)
+  }
+
   return {
+    data,
+    replaceAllData,
     courses: data.courses,
     addCourse,
     editCourse,
