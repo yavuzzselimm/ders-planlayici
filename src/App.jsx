@@ -3,6 +3,7 @@ import NavTabs from './components/NavTabs'
 import CourseDetail from './pages/CourseDetail'
 import Courses from './pages/Courses'
 import Dashboard from './pages/Dashboard'
+import ExamCalendar from './pages/ExamCalendar'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import {
   STORAGE_KEY,
@@ -16,10 +17,11 @@ export default function App() {
   // Tüm uygulama verisi tek bir state'te ve tek bir LocalStorage anahtarında.
   const [data, setData] = useLocalStorage(STORAGE_KEY, createEmptyData, normalizeData)
   // Router henüz yok (Aşama 6'da opsiyonel). Ekran seçimi iki state ile yapılıyor:
-  // view: hangi sekme açık ('dashboard' | 'courses')
+  // view: hangi sekme açık ('dashboard' | 'courses' | 'calendar')
   // openCourseId: doluysa sekmenin yerine o dersin detayı gösterilir; "geri" deyince aynı sekmeye dönülür.
   const [view, setView] = useState('dashboard')
   const [openCourseId, setOpenCourseId] = useState(null)
+  const [calendarMonth, setCalendarMonth] = useState(null) // null = bu ay
   const openCourse = data.courses.find((course) => course.id === openCourseId) ?? null
 
   // --- Yardımcılar: state'i asla doğrudan değiştirmiyoruz, her seferinde yeni dizi/nesne üretiyoruz ---
@@ -126,6 +128,14 @@ export default function App() {
         ) : view === 'dashboard' ? (
           <Dashboard
             courses={data.courses}
+            onOpenCourse={openCourseDetail}
+            onGoToCourses={() => changeView('courses')}
+          />
+        ) : view === 'calendar' ? (
+          <ExamCalendar
+            courses={data.courses}
+            month={calendarMonth}
+            onMonthChange={setCalendarMonth}
             onOpenCourse={openCourseDetail}
             onGoToCourses={() => changeView('courses')}
           />

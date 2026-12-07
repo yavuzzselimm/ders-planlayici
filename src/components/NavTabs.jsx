@@ -3,6 +3,7 @@
 const TABS = [
   { id: 'dashboard', label: 'Panel' },
   { id: 'courses', label: 'Dersler' },
+  { id: 'calendar', label: 'Takvim' },
 ]
 
 export default function NavTabs({ activeView, onChange }) {
