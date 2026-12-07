@@ -4,7 +4,7 @@ import TopicList from '../components/TopicList'
 import { formatHours, getCourseProgress } from '../utils/dataModel'
 import { formatDate } from '../utils/dateHelpers'
 
-// Ders Detayı ekranı (CLAUDE.md §4.3): ders bilgisi, ilerleme çubuğu ve konu listesi.
+// Ders Detayı ekranı: ders bilgisi, ilerleme çubuğu ve konu listesi.
 // Veriyi değiştirmez; değişiklikleri üst bileşene (App) olay fonksiyonlarıyla bildirir.
 export default function CourseDetail({
   course,

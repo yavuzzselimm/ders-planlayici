@@ -1,7 +1,7 @@
 import { COURSE_COLORS } from '../utils/dataModel'
 
 // Hazır renk kutucukları + tarayıcının kendi renk seçicisi ("özel renk").
-// Renk değeri dinamik olduğu için Tailwind sınıfı değil, inline style kullanıyoruz (CLAUDE.md §8).
+// Renk değeri dinamik olduğu için Tailwind sınıfı değil, inline style kullanıyoruz.
 export default function ColorPicker({ value, onChange }) {
   const isCustom = !COURSE_COLORS.some((color) => color.value === value)
   const selectedRing = 'ring-2 ring-slate-800 ring-offset-2'

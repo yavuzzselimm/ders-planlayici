@@ -1,4 +1,4 @@
-// Veri modeli (CLAUDE.md §5): sabitler, yeni kayıt oluşturma, doğrulama ve
+// Veri modeli: sabitler, yeni kayıt oluşturma, doğrulama ve
 // LocalStorage'dan gelen verinin güvenli hale getirilmesi.
 import { parseLocalDate } from './dateHelpers'
 
@@ -25,7 +25,7 @@ export function createEmptyData() {
 }
 
 // crypto.randomUUID() sadece "güvenli bağlamda" (https veya localhost) çalışır.
-// Telefondan yerel ağ IP'si ile (http://192.168...) açınca hata vermesin diye yedek üretici var.
+// Telefondan yerel ağ IP'si ile açınca hata vermesin diye yedek üretici var.
 export function generateId() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID()
@@ -61,7 +61,7 @@ export const MAX_TOPIC_TITLE_LENGTH = 80
 export const MAX_TOPIC_HOURS = 100
 
 // Zorluk seviyeleri. Rozet sınıfları burada TAM yazılı; Tailwind derlerken bunları görebilsin
-// diye `bg-${renk}-100` gibi birleştirme yapmıyoruz (CLAUDE.md §11).
+// diye `bg-${renk}-100` gibi birleştirme yapmıyoruz.
 export const DIFFICULTY_LEVELS = [
   { value: 1, label: 'Kolay', badgeClass: 'bg-emerald-100 text-emerald-800' },
   { value: 2, label: 'Orta', badgeClass: 'bg-amber-100 text-amber-800' },
@@ -142,7 +142,7 @@ function normalizeCourse(course) {
 }
 
 // LocalStorage'dan okunan veri elle değiştirilmiş ya da eski olabilir.
-// Uygulama çökmesin diye her zaman beklenen şekle getiriyoruz (CLAUDE.md §5, §11).
+// Uygulama çökmesin diye her zaman beklenen şekle getiriyoruz.
 export function normalizeData(raw) {
   if (!isObject(raw)) return createEmptyData()
   return {

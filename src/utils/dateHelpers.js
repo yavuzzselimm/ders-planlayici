@@ -1,6 +1,6 @@
 // Tarih yardımcıları.
 // Neden new Date("2027-01-15") kullanmıyoruz? Çünkü bu yazım UTC gece yarısı olarak
-// yorumlanır ve bazı saat dilimlerinde bir önceki güne kayabilir (CLAUDE.md §11).
+// yorumlanır ve bazı saat dilimlerinde bir önceki güne kayabilir.
 // Bunun yerine yıl/ay/gün parçalarını ayırıp YEREL saatle Date oluşturuyoruz.
 
 const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/

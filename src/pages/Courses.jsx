@@ -3,7 +3,7 @@ import CourseForm from '../components/CourseForm'
 import CourseList from '../components/CourseList'
 import EmptyState from '../components/EmptyState'
 
-// Dersler ekranı (CLAUDE.md §4.2): solda ders formu, sağda ders kartları.
+// Dersler ekranı: solda ders formu, sağda ders kartları.
 // Hangi dersin düzenlendiği sadece bu ekranı ilgilendirdiği için editingId burada tutulur.
 export default function Courses({ courses, onAdd, onUpdate, onDelete, onOpen }) {
   const [editingId, setEditingId] = useState(null)

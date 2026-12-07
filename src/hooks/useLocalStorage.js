@@ -14,7 +14,7 @@ function readStoredValue(key, initialValue) {
 
 /**
  * useState gibi çalışır, ama değer her değiştiğinde LocalStorage'a da kaydedilir.
- * Uygulamada LocalStorage'a sadece bu hook üzerinden erişilir (CLAUDE.md §8).
+ * Uygulamada LocalStorage'a sadece bu hook üzerinden erişilir.
  *
  * @param {string} key            LocalStorage anahtarı
  * @param {*} initialValue        Kayıt yoksa kullanılacak değer (ya da onu üreten fonksiyon)

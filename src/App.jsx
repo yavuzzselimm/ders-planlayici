@@ -5,7 +5,7 @@ import { useLocalStorage } from './hooks/useLocalStorage'
 import { STORAGE_KEY, createCourse, createEmptyData, createTopic, normalizeData } from './utils/dataModel'
 
 export default function App() {
-  // Tüm uygulama verisi tek bir state'te ve tek bir LocalStorage anahtarında (CLAUDE.md §5).
+  // Tüm uygulama verisi tek bir state'te ve tek bir LocalStorage anahtarında.
   const [data, setData] = useLocalStorage(STORAGE_KEY, createEmptyData, normalizeData)
   // Router henüz yok (Aşama 6'da opsiyonel): açık olan dersin id'si varsa detay ekranını gösteriyoruz.
   const [openCourseId, setOpenCourseId] = useState(null)
