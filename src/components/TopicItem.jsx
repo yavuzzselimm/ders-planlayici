@@ -62,7 +62,7 @@ export default function TopicItem({ topic, color, onToggle, onUpdate, onDelete }
             type="button"
             onClick={() => setIsEditing(true)}
             aria-label={`${topic.title} konusunu düzenle`}
-            className={`${buttonBase} text-slate-600 hover:bg-slate-200 focus-visible:ring-blue-500`}
+            className={`${buttonBase} text-slate-600 hover:bg-slate-200 focus-visible:ring-indigo-500`}
           >
             Düzenle
           </button>

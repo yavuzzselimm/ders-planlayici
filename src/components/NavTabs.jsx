@@ -1,4 +1,5 @@
-// Üst menüdeki sekmeler. Aktif sekme aria-current ile ekran okuyuculara da bildirilir.
+// Üst menüdeki sekmeler: gri bir "hap" içinde, seçili olan gradyanlı butonla öne çıkar.
+// Aktif sekme aria-current ile ekran okuyuculara da bildirilir.
 const TABS = [
   { id: 'dashboard', label: 'Panel' },
   { id: 'courses', label: 'Dersler' },
@@ -6,7 +7,7 @@ const TABS = [
 
 export default function NavTabs({ activeView, onChange }) {
   return (
-    <nav aria-label="Ana menü" className="flex gap-1">
+    <nav aria-label="Ana menü" className="flex gap-1 rounded-2xl bg-slate-900/5 p-1">
       {TABS.map((tab) => {
         const isActive = tab.id === activeView
         return (
@@ -15,7 +16,7 @@ export default function NavTabs({ activeView, onChange }) {
             type="button"
             onClick={() => onChange(tab.id)}
             aria-current={isActive ? 'page' : undefined}
-            className={`rounded-lg px-4 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${isActive ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
+            className={`rounded-xl px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${isActive ? 'bg-linear-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/25' : 'text-slate-600 hover:bg-white hover:text-slate-900'}`}
           >
             {tab.label}
           </button>

@@ -83,14 +83,31 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">Ders Planlayıcı</h1>
-            <p className="mt-0.5 text-sm text-slate-500">
-              Derslerini ve sınav tarihlerini tek yerde tut.
-            </p>
+    // isolate: aşağıdaki -z-10 süs katmanı bu kutunun içinde kalsın, sayfanın arkasına kaçmasın
+    <div className="relative isolate min-h-screen bg-linear-to-br from-indigo-50 via-white to-fuchsia-50 text-slate-900">
+      {/* Arka plandaki bulanık renk lekeleri (sadece süs). fixed: sayfa kayarken yerinde durur. */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-indigo-300/40 blur-3xl" />
+        <div className="absolute top-1/3 -right-32 h-96 w-96 rounded-full bg-fuchsia-300/30 blur-3xl" />
+        <div className="absolute -bottom-40 left-1/4 h-96 w-96 rounded-full bg-sky-300/30 blur-3xl" />
+      </div>
+
+      {/* sticky + backdrop-blur: sayfa kayarken başlık üstte kalır, arkası buzlu cam gibi görünür */}
+      <header className="sticky top-0 z-10 border-b border-white/60 bg-white/70 backdrop-blur-lg">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="grid h-11 w-11 place-items-center rounded-2xl bg-linear-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-xl shadow-lg shadow-violet-500/30"
+            >
+              📚
+            </span>
+            <div>
+              <h1 className="bg-linear-to-r from-indigo-700 to-fuchsia-600 bg-clip-text text-xl leading-tight font-extrabold tracking-tight text-transparent">
+                Ders Planlayıcı
+              </h1>
+              <p className="text-xs font-medium text-slate-500">Sınavlarına planlı hazırlan</p>
+            </div>
           </div>
           <NavTabs activeView={openCourse ? null : view} onChange={changeView} />
         </div>

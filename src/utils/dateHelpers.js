@@ -60,3 +60,8 @@ export function formatDaysLeft(days) {
   if (days < 0) return `${Math.abs(days)} gün önce`
   return `${days} gün kaldı`
 }
+
+// Panel başlığı için bugünün uzun yazımı: "7 Aralık Pazartesi"
+export function formatToday(today = startOfToday()) {
+  return today.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' })
+}

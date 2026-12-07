@@ -20,7 +20,7 @@ export default function ColorPicker({ value, onChange }) {
               aria-label={color.label}
               aria-pressed={isSelected}
               onClick={() => onChange(color.value)}
-              className={`h-8 w-8 rounded-full transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${isSelected ? selectedRing : ''}`}
+              className={`h-8 w-8 rounded-full transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${isSelected ? selectedRing : ''}`}
               style={{ backgroundColor: color.value }}
             />
           )
@@ -29,7 +29,7 @@ export default function ColorPicker({ value, onChange }) {
         {/* Görünmez <input type="color"> kutucuğun üstüne yayılır; tıklanınca renk seçici açılır. */}
         <label
           title="Özel renk"
-          className={`relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 border-dashed border-slate-300 text-slate-400 focus-within:ring-2 focus-within:ring-blue-500 focus-within:ring-offset-2 ${isCustom ? `border-solid ${selectedRing}` : ''}`}
+          className={`relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 border-dashed border-slate-300 text-slate-400 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:ring-offset-2 ${isCustom ? `border-solid ${selectedRing}` : ''}`}
           style={isCustom ? { backgroundColor: value, borderColor: value } : undefined}
         >
           <span className="sr-only">Özel renk seç</span>

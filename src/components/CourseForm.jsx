@@ -2,11 +2,12 @@ import { useState } from 'react'
 import ColorPicker from './ColorPicker'
 import { COURSE_COLORS, MAX_NAME_LENGTH, validateCourse } from '../utils/dataModel'
 import { isPastDate } from '../utils/dateHelpers'
+import { primaryButton } from '../utils/styles'
 
 const EMPTY_VALUES = { name: '', color: COURSE_COLORS[0].value, examDate: '' }
 
 const inputBase =
-  'mt-1 block w-full rounded-lg border bg-white px-3 py-2 text-slate-900 shadow-sm focus:outline-none focus:ring-2'
+  'mt-1 block w-full rounded-xl border bg-white h-11 px-3 text-slate-900 shadow-sm focus:outline-none focus:ring-2'
 
 // Ders ekleme ve düzenleme için ortak form.
 // initialCourse verilirse "düzenleme modu"nda açılır. Üst bileşen, düzenlenen ders değişince
@@ -39,14 +40,22 @@ export default function CourseForm({ initialCourse, onSubmit, onCancel }) {
   }
 
   const inputClass = (field) =>
-    `${inputBase} ${errors[field] ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 focus:ring-blue-300'}`
+    `${inputBase} ${errors[field] ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 focus:ring-indigo-300'}`
   const showPastWarning = !errors.examDate && isPastDate(values.examDate)
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      <h2 className="text-lg font-semibold text-slate-800">
-        {isEditing ? 'Dersi Düzenle' : 'Yeni Ders'}
-      </h2>
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className="grid h-10 w-10 place-items-center rounded-xl bg-linear-to-br from-indigo-500 to-violet-500 text-lg shadow-md shadow-indigo-500/30"
+        >
+          {isEditing ? '✏️' : '📝'}
+        </span>
+        <h2 className="text-xl font-bold text-slate-900">
+          {isEditing ? 'Dersi Düzenle' : 'Yeni Ders'}
+        </h2>
+      </div>
 
       <div>
         <label htmlFor="course-name" className="block text-sm font-medium text-slate-700">
@@ -104,17 +113,14 @@ export default function CourseForm({ initialCourse, onSubmit, onCancel }) {
       </div>
 
       <div className="flex gap-2">
-        <button
-          type="submit"
-          className="flex-1 rounded-lg bg-blue-600 px-4 py-2 font-medium text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-        >
+        <button type="submit" className={`flex-1 ${primaryButton}`}>
           {isEditing ? 'Değişiklikleri Kaydet' : 'Dersi Ekle'}
         </button>
         {isEditing && (
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
           >
             İptal
           </button>

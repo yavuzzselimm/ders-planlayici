@@ -26,3 +26,11 @@ export function getOverallProgress(courses) {
   const percent = total === 0 ? 0 : Math.round((done / total) * 100)
   return { done, total, percent }
 }
+
+// Henüz bitmemiş konuların tahmini süreleri toplamı (saat).
+export function getRemainingHours(courses) {
+  return courses
+    .flatMap((course) => course.topics)
+    .filter((topic) => !topic.done)
+    .reduce((sum, topic) => sum + topic.estimatedHours, 0)
+}

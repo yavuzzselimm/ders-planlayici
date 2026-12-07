@@ -1,53 +1,67 @@
 import CountdownBadge from './CountdownBadge'
 import ProgressBar from './ProgressBar'
+import { colorSurface } from '../utils/color'
 import { getCourseProgress } from '../utils/dataModel'
 import { formatDate } from '../utils/dateHelpers'
+import { primaryButton } from '../utils/styles'
 
-const buttonBase =
-  'rounded-md px-3 py-1.5 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+const smallButton =
+  'rounded-xl px-3 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
 
-// Tek bir dersin kartı. Soldaki renk şeridi dersin rengini gösterir.
+// Tek bir dersin kartı: üstte dersin rengiyle dolu başlık, altta ilerleme ve butonlar.
+// hover:-translate-y-1: fareyle üzerine gelince kart 4px yukarı kalkar.
 export default function CourseCard({ course, isEditing, onEdit, onDelete, onOpen }) {
   const { done, total, percent } = getCourseProgress(course)
+  const initial = course.name.trim().charAt(0).toLocaleUpperCase('tr-TR') || '?'
 
   return (
     <article
-      className={`flex h-full overflow-hidden rounded-xl bg-white shadow-sm ring-1 transition ${isEditing ? 'ring-2 ring-blue-400' : 'ring-slate-200 hover:shadow-md'}`}
+      className={`flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-lg shadow-indigo-900/5 ring-1 transition hover:-translate-y-1 hover:shadow-xl ${isEditing ? 'ring-4 ring-indigo-400' : 'ring-slate-900/5'}`}
     >
-      <div className="w-2 shrink-0" style={{ backgroundColor: course.color }} aria-hidden="true" />
-
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="font-semibold break-words text-slate-800">{course.name}</h3>
-        <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
-          <span>
-            Sınav: <time dateTime={course.examDate}>{formatDate(course.examDate)}</time>
-          </span>
-          <CountdownBadge examDate={course.examDate} />
-        </p>
-
-        <div className="mt-3">
-          <div className="mb-1 flex justify-between text-xs text-slate-500">
-            <span>{total === 0 ? 'Konu yok' : `${done}/${total} konu`}</span>
-            <span>%{percent}</span>
+      {/* Renkli başlık. Yazı rengi colorSurface ile zemine göre seçilir (sarıda koyu yazı). */}
+      <div className="relative overflow-hidden p-5" style={colorSurface(course.color)}>
+        {/* Sağ üstte büyük, soluk baş harf: sadece süs */}
+        <span
+          aria-hidden="true"
+          className="absolute -top-4 -right-1 text-8xl leading-none font-extrabold opacity-15 select-none"
+        >
+          {initial}
+        </span>
+        <div className="relative flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="text-lg font-extrabold break-words">{course.name}</h3>
+            <p className="text-sm font-medium opacity-90">
+              <time dateTime={course.examDate}>{formatDate(course.examDate)}</time>
+            </p>
           </div>
-          <ProgressBar percent={percent} color={course.color} label={`${course.name} ilerlemesi`} />
+          <span className="rounded-full bg-white/90 p-0.5 shadow-sm">
+            <CountdownBadge examDate={course.examDate} />
+          </span>
         </div>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <div className="mb-1.5 flex justify-between text-sm font-semibold text-slate-600">
+          <span>{total === 0 ? 'Konu yok' : `${done}/${total} konu`}</span>
+          <span style={{ color: course.color }}>%{percent}</span>
+        </div>
+        <ProgressBar percent={percent} color={course.color} label={`${course.name} ilerlemesi`} />
 
         {/* mt-auto: butonları kartın altına iter; yan yana kartlarda butonlar aynı hizada durur */}
-        <div className="mt-auto flex flex-wrap gap-2 pt-4">
+        <div className="mt-auto flex flex-wrap gap-2 pt-5">
           <button
             type="button"
             onClick={onOpen}
             aria-label={`${course.name} konularını aç`}
-            className={`${buttonBase} bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-500`}
+            className={primaryButton}
           >
-            Konular
+            Konular →
           </button>
           <button
             type="button"
             onClick={onEdit}
             aria-label={`${course.name} dersini düzenle`}
-            className={`${buttonBase} bg-slate-100 text-slate-700 hover:bg-slate-200 focus-visible:ring-blue-500`}
+            className={`${smallButton} bg-slate-100 text-slate-700 hover:bg-slate-200 focus-visible:ring-indigo-500`}
           >
             Düzenle
           </button>
@@ -55,7 +69,7 @@ export default function CourseCard({ course, isEditing, onEdit, onDelete, onOpen
             type="button"
             onClick={onDelete}
             aria-label={`${course.name} dersini sil`}
-            className={`${buttonBase} text-red-600 hover:bg-red-50 focus-visible:ring-red-500`}
+            className={`${smallButton} ml-auto text-red-600 hover:bg-red-50 focus-visible:ring-red-500`}
           >
             Sil
           </button>

@@ -1,9 +1,11 @@
 import CountdownBadge from '../components/CountdownBadge'
-import ProgressBar from '../components/ProgressBar'
+import ProgressRing from '../components/ProgressRing'
 import TopicForm from '../components/TopicForm'
 import TopicList from '../components/TopicList'
 import { formatHours, getCourseProgress } from '../utils/dataModel'
+import { colorSurface, getContrastText, withAlpha } from '../utils/color'
 import { formatDate } from '../utils/dateHelpers'
+import { card } from '../utils/styles'
 
 // Ders Detayı ekranı: ders bilgisi, ilerleme çubuğu ve konu listesi.
 // Veriyi değiştirmez; değişiklikleri üst bileşene (App) olay fonksiyonlarıyla bildirir.
@@ -21,57 +23,66 @@ export default function CourseDetail({
     .filter((topic) => !topic.done)
     .reduce((sum, topic) => sum + topic.estimatedHours, 0)
 
+  const textColor = getContrastText(course.color)
+
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6">
+    <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
       <button
         type="button"
         onClick={onBack}
-        className="rounded-md text-sm font-medium text-blue-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="-ml-2 rounded-xl px-3 py-1.5 text-sm font-semibold text-indigo-700 transition hover:bg-white/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
       >
         ← Geri
       </button>
 
-      <section className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
-        <div className="h-2" style={{ backgroundColor: course.color }} aria-hidden="true" />
-        <div className="space-y-4 p-5">
-          <div>
-            <h2 className="text-xl font-bold break-words text-slate-900">{course.name}</h2>
-            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      {/* Dersin rengiyle dolu başlık. Yazı ve halka rengi zemine göre seçilir (sarıda koyu). */}
+      <section
+        className="relative overflow-hidden rounded-3xl p-6 shadow-xl sm:p-8"
+        style={{
+          ...colorSurface(course.color),
+          boxShadow: `0 20px 40px -12px ${withAlpha(course.color, 0.45)}`,
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="absolute -top-16 -right-12 h-56 w-56 rounded-full bg-white/20 blur-2xl"
+        />
+        <div className="relative flex flex-wrap items-center justify-between gap-6">
+          <div className="min-w-0">
+            <h2 className="text-3xl font-extrabold break-words sm:text-4xl">{course.name}</h2>
+            <p className="mt-2 flex flex-wrap items-center gap-2 font-medium opacity-90">
               <span>
                 Sınav: <time dateTime={course.examDate}>{formatDate(course.examDate)}</time>
               </span>
-              <CountdownBadge examDate={course.examDate} />
+              <span className="rounded-full bg-white/90 p-0.5">
+                <CountdownBadge examDate={course.examDate} />
+              </span>
+            </p>
+            <p className="mt-3 text-sm font-medium opacity-90">
+              {total === 0
+                ? 'Henüz konu yok, aşağıdan ekleyebilirsin.'
+                : `${done}/${total} konu tamamlandı · toplam ${formatHours(totalHours)}, kalan ${formatHours(remainingHours)}`}
             </p>
           </div>
-
-          <div>
-            <div className="mb-1.5 flex items-baseline justify-between text-sm">
-              <span className="font-medium text-slate-700">
-                {done}/{total} konu tamamlandı
-              </span>
-              <span className="font-semibold text-slate-900">%{percent}</span>
-            </div>
-            <ProgressBar
-              percent={percent}
-              color={course.color}
-              label={`${course.name} ilerlemesi`}
-            />
-            {total > 0 && (
-              <p className="mt-2 text-sm text-slate-500">
-                Toplam {formatHours(totalHours)}, kalan {formatHours(remainingHours)}
-              </p>
-            )}
-          </div>
+          <ProgressRing
+            percent={percent}
+            size={96}
+            color={textColor}
+            trackClassName={textColor === '#ffffff' ? 'stroke-white/30' : 'stroke-slate-900/10'}
+            textClassName="text-xl"
+          />
         </div>
       </section>
 
-      <section
-        aria-labelledby="topics-heading"
-        className="space-y-4 rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
-      >
-        <h3 id="topics-heading" className="text-lg font-semibold text-slate-800">
-          Konular
-        </h3>
+      <section aria-labelledby="topics-heading" className={`space-y-5 ${card}`}>
+        <div className="flex items-center justify-between">
+          <h3 id="topics-heading" className="text-xl font-bold text-slate-900">
+            Konular
+          </h3>
+          <span className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-semibold text-indigo-700">
+            {total} konu
+          </span>
+        </div>
         <TopicForm onSubmit={onAddTopic} />
         <TopicList
           topics={course.topics}

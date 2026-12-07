@@ -1,10 +1,11 @@
 import { useId, useState } from 'react'
 import { DIFFICULTY_LEVELS, MAX_TOPIC_TITLE_LENGTH, validateTopic } from '../utils/dataModel'
+import { primaryButton } from '../utils/styles'
 
 const EMPTY_VALUES = { title: '', difficulty: 2, estimatedHours: '1' }
 
 const inputBase =
-  'mt-1 block w-full rounded-lg border bg-white px-3 py-2 text-slate-900 shadow-sm focus:outline-none focus:ring-2'
+  'mt-1 block w-full rounded-xl border bg-white h-11 px-3 text-slate-900 shadow-sm focus:outline-none focus:ring-2'
 
 // Konu ekleme ve satır içi düzenleme için ortak form.
 // Sayfada aynı anda birden fazla TopicForm olabilir (ekleme + düzenleme); bu yüzden
@@ -46,7 +47,7 @@ export default function TopicForm({ initialTopic, onSubmit, onCancel }) {
   }
 
   const inputClass = (field) =>
-    `${inputBase} ${errors[field] ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 focus:ring-blue-300'}`
+    `${inputBase} ${errors[field] ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 focus:ring-indigo-300'}`
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-3">
@@ -118,17 +119,14 @@ export default function TopicForm({ initialTopic, onSubmit, onCancel }) {
       )}
 
       <div className="flex gap-2">
-        <button
-          type="submit"
-          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-        >
+        <button type="submit" className={primaryButton}>
           {isEditing ? 'Kaydet' : 'Konu Ekle'}
         </button>
         {isEditing && (
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
           >
             İptal
           </button>

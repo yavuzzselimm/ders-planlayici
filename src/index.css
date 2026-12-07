@@ -1,2 +1,12 @@
 /* Tailwind v4: tek satırlık içe aktarma, eski @tailwind direktiflerinin yerini alır */
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/* Tailwind v4'te tema ayarları CSS içinde yapılır: varsayılan yazı tipini değiştiriyoruz */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Sayfanın zemini: gradyanın yetişmediği yerlerde (ör. kaydırma esnekliği) koyu boşluk görünmesin */
+body {
+  @apply bg-slate-50 antialiased;
+}
