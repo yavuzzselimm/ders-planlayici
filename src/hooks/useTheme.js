@@ -1,32 +1,49 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocalStorage } from './useLocalStorage'
 
 const THEME_KEY = 'planlayici-theme'
+const DARK_QUERY = '(prefers-color-scheme: dark)'
 
-// İlk açılışta kayıtlı tercih yoksa işletim sisteminin ayarına uyuyoruz.
-function getSystemTheme() {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
+// Kullanıcının seçebileceği tercihler, düğmeye her basışta bu sırayla değişir.
+// 'system': işletim sisteminin ayarına uy (varsayılan).
+export const THEME_PREFERENCES = ['system', 'light', 'dark']
 
-// Tema geçersizse (elle bozulmuş veri) sistem temasına dön.
-function normalizeTheme(value) {
-  return value === 'dark' || value === 'light' ? value : getSystemTheme()
+// Bozuk ya da eski bir değer gelirse varsayılana (sistem) dön.
+function normalizePreference(value) {
+  return THEME_PREFERENCES.includes(value) ? value : 'system'
 }
 
 /**
- * Aydınlık / karanlık tema tercihi. Tercih LocalStorage'da saklanır.
+ * Tema tercihi: 'system' | 'light' | 'dark'. Tercih LocalStorage'da saklanır.
+ * 'system' seçiliyken işletim sistemi açık/koyu değiştirince site de ANINDA değişir.
  * Tema, <html> elemanına "dark" sınıfı eklenerek uygulanır; Tailwind'in dark: sınıfları buna bakar.
  */
 export function useTheme() {
-  const [theme, setTheme] = useLocalStorage(THEME_KEY, getSystemTheme, normalizeTheme)
+  const [preference, setPreference] = useLocalStorage(THEME_KEY, 'system', normalizePreference)
+
+  // İşletim sistemi şu an koyu temada mı? matchMedia ile soruyoruz ve değişikliği dinliyoruz.
+  const [systemIsDark, setSystemIsDark] = useState(() => window.matchMedia(DARK_QUERY).matches)
+  useEffect(() => {
+    const media = window.matchMedia(DARK_QUERY)
+    const handleChange = (event) => setSystemIsDark(event.matches)
+    media.addEventListener('change', handleChange)
+    return () => media.removeEventListener('change', handleChange) // bileşen kalkınca dinlemeyi bırak
+  }, [])
+
+  // Ekranda gerçekten uygulanan tema: tercih "sistem" ise sistemin ayarı, değilse tercihin kendisi.
+  const resolvedTheme = preference === 'system' ? (systemIsDark ? 'dark' : 'light') : preference
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark')
-  }, [theme])
+    document.documentElement.classList.toggle('dark', resolvedTheme === 'dark')
+  }, [resolvedTheme])
 
-  function toggleTheme() {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
+  // Sistem -> Açık -> Koyu -> Sistem ...
+  function cycleTheme() {
+    setPreference((current) => {
+      const index = THEME_PREFERENCES.indexOf(current)
+      return THEME_PREFERENCES[(index + 1) % THEME_PREFERENCES.length]
+    })
   }
 
-  return { theme, toggleTheme }
+  return { preference, resolvedTheme, cycleTheme }
 }
