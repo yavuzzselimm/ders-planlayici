@@ -10,7 +10,7 @@ export default function UnscheduledWarning({ tasks }) {
   return (
     <div
       role="alert"
-      className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200"
+      className="rounded-2xl bg-amber-50 dark:bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-200 ring-1 ring-amber-200 dark:ring-amber-500/30"
     >
       <p className="font-semibold">
         ⚠️ {tasks.length} konu ({formatHours(hours)}) sınavından önce plana sığmadı.

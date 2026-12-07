@@ -34,8 +34,10 @@ export default function WeeklyPlan({ courses, onToggleTopic, onOpenCourse, onGoT
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <header>
-        <h2 className="text-3xl font-extrabold text-slate-900">Haftalık plan</h2>
-        <p className="mt-1 text-slate-500">
+        <h2 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+          Haftalık plan
+        </h2>
+        <p className="mt-1 text-slate-500 dark:text-slate-400">
           Plan sınav tarihlerine göre kuruldu: her sınavdan önceki gün sadece o derse ayrılır, diğer
           günlerde konular sınava kadar eşit tempoyla yayılır ve dersler karışık çalışılır. Aynı
           derste zor konular önce gelir.
@@ -45,7 +47,7 @@ export default function WeeklyPlan({ courses, onToggleTopic, onOpenCourse, onGoT
       <UnscheduledWarning tasks={unscheduled} />
 
       {weekTotal === 0 && unscheduled.length === 0 && (
-        <p className={`${card} text-center text-slate-500`}>
+        <p className={`${card} text-center text-slate-500 dark:text-slate-400`}>
           Bu hafta için planlanacak konu yok. Yaklaşan sınavı olan derslere konu ekleyebilirsin.
         </p>
       )}
@@ -59,14 +61,14 @@ export default function WeeklyPlan({ courses, onToggleTopic, onOpenCourse, onGoT
               className={`${card} ${index === 0 ? 'outline-2 outline-indigo-400' : ''}`}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-lg font-bold text-slate-900 capitalize">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 capitalize">
                   {dayTitle(index, day.date)}
-                  <span className="ml-2 text-sm font-medium text-slate-500 normal-case">
+                  <span className="ml-2 text-sm font-medium text-slate-500 dark:text-slate-400 normal-case">
                     {day.date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}
                   </span>
                 </h3>
                 {total > 0 && (
-                  <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                  <span className="rounded-full bg-indigo-50 dark:bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
                     {done}/{total} görev · {formatHours(hours)}
                   </span>
                 )}

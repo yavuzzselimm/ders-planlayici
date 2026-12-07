@@ -22,14 +22,16 @@ export default function ExamRow({ course, days, onOpen }) {
     <button
       type="button"
       onClick={onOpen}
-      className="flex w-full items-center gap-4 rounded-2xl p-4 text-left ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+      className="flex w-full items-center gap-4 rounded-2xl p-4 text-left ring-1 ring-slate-900/5 dark:ring-white/10 transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
       style={{ backgroundColor: withAlpha(course.color, 0.07) }}
     >
       <CourseAvatar course={course} />
 
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-bold text-slate-900">{course.name}</span>
-        <span className="block text-sm text-slate-500">
+        <span className="block truncate font-bold text-slate-900 dark:text-slate-100">
+          {course.name}
+        </span>
+        <span className="block text-sm text-slate-500 dark:text-slate-400">
           {formatDate(course.examDate)} · {total === 0 ? 'Konu yok' : `${done}/${total} konu`}
         </span>
         <span className="mt-2 block">
@@ -41,7 +43,9 @@ export default function ExamRow({ course, days, onOpen }) {
         <span className={`block text-2xl leading-none font-extrabold ${urgencyText(days)}`}>
           {big}
         </span>
-        <span className="mt-1 block text-xs font-medium text-slate-500">{small}</span>
+        <span className="mt-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
+          {small}
+        </span>
       </span>
     </button>
   )

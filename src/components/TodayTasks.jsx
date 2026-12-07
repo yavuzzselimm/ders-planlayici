@@ -24,10 +24,10 @@ export default function TodayTasks({
     <section className={card} aria-labelledby="today-heading">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 id="today-heading" className="text-xl font-bold text-slate-900">
+          <h2 id="today-heading" className="text-xl font-bold text-slate-900 dark:text-slate-100">
             Bugün ne çalışmalıyım?
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {total === 0
               ? 'Sınavlara göre senin için hazırlanan günlük plan'
               : `${done}/${total} görev · toplam ${formatHours(hours)}`}
@@ -36,7 +36,7 @@ export default function TodayTasks({
         <button
           type="button"
           onClick={onGoToPlan}
-          className="rounded-xl px-3 py-1.5 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          className="rounded-xl px-3 py-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
         >
           Haftalık plan →
         </button>
@@ -61,14 +61,14 @@ export default function TodayTasks({
       )}
 
       {total === 0 ? (
-        <p className="mt-4 rounded-2xl bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">
+        <p className="mt-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 px-4 py-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Bugün için önerilen konu yok. Yaklaşan sınavı olan derslere konu ekleyince burada
           görünecek.
         </p>
       ) : (
         <>
           {allDone && (
-            <p className="mt-4 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
+            <p className="mt-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
               🎉 Bugünün tüm görevlerini bitirdin, harika!
             </p>
           )}

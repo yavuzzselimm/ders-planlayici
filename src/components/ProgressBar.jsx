@@ -5,7 +5,7 @@ export default function ProgressBar({
   percent,
   color = '#4f46e5',
   label = 'İlerleme',
-  trackClassName = 'bg-slate-200/80',
+  trackClassName = 'bg-slate-200/80 dark:bg-slate-700/80',
 }) {
   const safePercent = Math.min(100, Math.max(0, percent))
 

@@ -4,7 +4,7 @@ import { backupFileName, parseBackup, serializeBackup } from '../utils/backup'
 import { card } from '../utils/styles'
 
 const buttonClass =
-  'rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500'
+  'rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 transition hover:bg-slate-200 dark:hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500'
 
 // Verileri JSON dosyasına yedekleme ve dosyadan geri yükleme.
 export default function BackupPanel({ data, onRestore }) {
@@ -48,10 +48,10 @@ export default function BackupPanel({ data, onRestore }) {
 
   return (
     <section className={card} aria-labelledby="backup-heading">
-      <h2 id="backup-heading" className="text-lg font-bold text-slate-900">
+      <h2 id="backup-heading" className="text-lg font-bold text-slate-900 dark:text-slate-100">
         💾 Yedekleme
       </h2>
-      <p className="mt-1 text-sm text-slate-500">
+      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
         Veriler sadece bu tarayıcıda saklanır. Tarayıcı verisi silinirse kaybolmasın diye ara sıra
         yedek al; başka bir cihaza geçerken de yedeği içe aktarabilirsin.
       </p>
@@ -76,7 +76,7 @@ export default function BackupPanel({ data, onRestore }) {
       {status && (
         <p
           role="status"
-          className={`mt-3 text-sm font-medium ${status.type === 'error' ? 'text-red-600' : 'text-emerald-700'}`}
+          className={`mt-3 text-sm font-medium ${status.type === 'error' ? 'text-red-600 dark:text-red-400' : 'text-emerald-700 dark:text-emerald-300'}`}
         >
           {status.text}
         </p>

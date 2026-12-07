@@ -16,7 +16,7 @@ export default function CourseCard({ course, isEditing, onEdit, onDelete, onOpen
 
   return (
     <article
-      className={`flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-lg shadow-indigo-900/5 ring-1 transition hover:-translate-y-1 hover:shadow-xl ${isEditing ? 'ring-4 ring-indigo-400' : 'ring-slate-900/5'}`}
+      className={`flex h-full flex-col overflow-hidden rounded-3xl bg-white dark:bg-slate-900 shadow-lg shadow-indigo-900/5 dark:shadow-black/20 ring-1 transition hover:-translate-y-1 hover:shadow-xl ${isEditing ? 'ring-4 ring-indigo-400' : 'ring-slate-900/5 dark:ring-white/10'}`}
     >
       {/* Renkli başlık. Yazı rengi colorSurface ile zemine göre seçilir (sarıda koyu yazı). */}
       <div className="relative overflow-hidden p-5" style={colorSurface(course.color)}>
@@ -34,14 +34,17 @@ export default function CourseCard({ course, isEditing, onEdit, onDelete, onOpen
               <time dateTime={course.examDate}>{formatDate(course.examDate)}</time>
             </p>
           </div>
-          <span className="rounded-full bg-white/90 p-0.5 shadow-sm">
+          {/* Rozetin çerçevesi. inline-flex: rozet yazı satırının taban çizgisine oturmasın, tam ortalansın.
+              Karanlıkta çerçeve boşluğu (p-0) kalkar ve zemin opak olur; iç rozetin yarı saydam rengi
+              bunun üstüne biner, iki hap tek hap gibi görünür. */}
+          <span className="inline-flex shrink-0 rounded-full bg-white/90 p-0.5 shadow-sm dark:bg-slate-900 dark:p-0">
             <CountdownBadge examDate={course.examDate} />
           </span>
         </div>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="mb-1.5 flex justify-between text-sm font-semibold text-slate-600">
+        <div className="mb-1.5 flex justify-between text-sm font-semibold text-slate-600 dark:text-slate-400">
           <span>{total === 0 ? 'Konu yok' : `${done}/${total} konu`}</span>
           <span style={{ color: course.color }}>%{percent}</span>
         </div>
@@ -61,7 +64,7 @@ export default function CourseCard({ course, isEditing, onEdit, onDelete, onOpen
             type="button"
             onClick={onEdit}
             aria-label={`${course.name} dersini düzenle`}
-            className={`${smallButton} bg-slate-100 text-slate-700 hover:bg-slate-200 focus-visible:ring-indigo-500`}
+            className={`${smallButton} bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 focus-visible:ring-indigo-500`}
           >
             Düzenle
           </button>
@@ -69,7 +72,7 @@ export default function CourseCard({ course, isEditing, onEdit, onDelete, onOpen
             type="button"
             onClick={onDelete}
             aria-label={`${course.name} dersini sil`}
-            className={`${smallButton} ml-auto text-red-600 hover:bg-red-50 focus-visible:ring-red-500`}
+            className={`${smallButton} ml-auto text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 focus-visible:ring-red-500`}
           >
             Sil
           </button>

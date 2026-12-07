@@ -1,10 +1,11 @@
 import NavTabs from './NavTabs'
+import ThemeToggle from './ThemeToggle'
 
 // Üst başlık: logo, uygulama adı ve sekmeler.
 // sticky + backdrop-blur: sayfa kayarken başlık üstte kalır, arkası buzlu cam gibi görünür.
-export default function AppHeader({ activeView, onChangeView }) {
+export default function AppHeader({ activeView, onChangeView, theme, onToggleTheme }) {
   return (
-    <header className="sticky top-0 z-10 border-b border-white/60 bg-white/70 backdrop-blur-lg">
+    <header className="sticky top-0 z-10 border-b border-white/60 dark:border-white/10 bg-white/70 dark:bg-slate-900/70 backdrop-blur-lg">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex items-center gap-3">
           <span
@@ -14,13 +15,18 @@ export default function AppHeader({ activeView, onChangeView }) {
             📚
           </span>
           <div>
-            <h1 className="bg-linear-to-r from-indigo-700 to-fuchsia-600 bg-clip-text text-xl leading-tight font-extrabold tracking-tight text-transparent">
+            <h1 className="bg-linear-to-r from-indigo-700 to-fuchsia-600 dark:from-indigo-300 dark:to-fuchsia-300 bg-clip-text text-xl leading-tight font-extrabold tracking-tight text-transparent">
               Ders Planlayıcı
             </h1>
-            <p className="text-xs font-medium text-slate-500">Sınavlarına planlı hazırlan</p>
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              Sınavlarına planlı hazırlan
+            </p>
           </div>
         </div>
-        <NavTabs activeView={activeView} onChange={onChangeView} />
+        <div className="flex items-center gap-2">
+          <NavTabs activeView={activeView} onChange={onChangeView} />
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+        </div>
       </div>
     </header>
   )

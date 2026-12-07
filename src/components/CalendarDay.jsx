@@ -4,8 +4,8 @@ import { formatDate } from '../utils/dateHelpers'
 // Hücrenin zemini ve çerçevesi. Her durum TEK bir ring sınıfı alır; iki ring sınıfı
 // aynı elemana verilirse hangisinin kazanacağı belli olmaz.
 function cellClass(inMonth, isToday) {
-  if (isToday) return 'bg-white ring-2 ring-indigo-500'
-  if (inMonth) return 'bg-white/90 ring-1 ring-slate-900/5'
+  if (isToday) return 'bg-white dark:bg-slate-900 ring-2 ring-indigo-500'
+  if (inMonth) return 'bg-white/90 dark:bg-slate-900/80 ring-1 ring-slate-900/5 dark:ring-white/10'
   return 'bg-transparent'
 }
 
@@ -14,7 +14,7 @@ function dayNumberClass(inMonth, isToday, isPast) {
   if (isToday) return 'bg-linear-to-br from-indigo-600 to-violet-600 text-white shadow-sm'
   if (!inMonth) return 'text-slate-300'
   if (isPast) return 'text-slate-400'
-  return 'text-slate-700'
+  return 'text-slate-700 dark:text-slate-300'
 }
 
 // Takvimdeki tek gün hücresi.

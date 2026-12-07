@@ -8,7 +8,7 @@ export default function ProgressRing({
   strokeWidth = 10,
   color = '#4f46e5',
   trackClassName = 'stroke-slate-100',
-  textClassName = 'text-2xl text-slate-900',
+  textClassName = 'text-2xl text-slate-900 dark:text-slate-100',
 }) {
   const safePercent = Math.min(100, Math.max(0, percent))
   const radius = (size - strokeWidth) / 2

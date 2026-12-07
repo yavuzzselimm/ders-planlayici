@@ -1,10 +1,22 @@
 // Paneldeki küçük istatistik kutusu: renkli ikon + büyük değer + açıklama.
 // tone: kutunun renk teması. Sınıflar tam yazılı ki Tailwind derlerken görebilsin.
 const TONES = {
-  indigo: { box: 'bg-indigo-50 ring-indigo-100', icon: 'from-indigo-500 to-violet-500' },
-  rose: { box: 'bg-rose-50 ring-rose-100', icon: 'from-rose-500 to-orange-400' },
-  emerald: { box: 'bg-emerald-50 ring-emerald-100', icon: 'from-emerald-500 to-teal-400' },
-  amber: { box: 'bg-amber-50 ring-amber-100', icon: 'from-amber-400 to-orange-500' },
+  indigo: {
+    box: 'bg-indigo-50 dark:bg-indigo-500/15 ring-indigo-100 dark:ring-indigo-500/20',
+    icon: 'from-indigo-500 to-violet-500',
+  },
+  rose: {
+    box: 'bg-rose-50 dark:bg-rose-500/10 ring-rose-100 dark:ring-rose-500/20',
+    icon: 'from-rose-500 to-orange-400',
+  },
+  emerald: {
+    box: 'bg-emerald-50 dark:bg-emerald-500/10 ring-emerald-100 dark:ring-emerald-500/20',
+    icon: 'from-emerald-500 to-teal-400',
+  },
+  amber: {
+    box: 'bg-amber-50 dark:bg-amber-500/10 ring-amber-100 dark:ring-amber-500/20',
+    icon: 'from-amber-400 to-orange-500',
+  },
 }
 
 export default function StatTile({ icon, label, value, hint, tone = 'indigo' }) {
@@ -18,9 +30,11 @@ export default function StatTile({ icon, label, value, hint, tone = 'indigo' }) 
       >
         {icon}
       </span>
-      <p className="mt-3 text-sm font-medium text-slate-500">{label}</p>
-      <p className="truncate text-2xl font-extrabold text-slate-900">{value}</p>
-      {hint && <p className="truncate text-xs font-medium text-slate-500">{hint}</p>}
+      <p className="mt-3 text-sm font-medium text-slate-500 dark:text-slate-400">{label}</p>
+      <p className="truncate text-2xl font-extrabold text-slate-900 dark:text-slate-100">{value}</p>
+      {hint && (
+        <p className="truncate text-xs font-medium text-slate-500 dark:text-slate-400">{hint}</p>
+      )}
     </div>
   )
 }

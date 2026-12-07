@@ -14,7 +14,7 @@ export default function TopicItem({ topic, color, onToggle, onUpdate, onDelete }
 
   if (isEditing) {
     return (
-      <div className="rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200">
+      <div className="rounded-lg bg-slate-50 dark:bg-slate-800/50 p-3 ring-1 ring-slate-200 dark:ring-slate-700">
         <TopicForm
           initialTopic={topic}
           onSubmit={(values) => {
@@ -30,7 +30,7 @@ export default function TopicItem({ topic, color, onToggle, onUpdate, onDelete }
   return (
     // flex-wrap + basis-48: dar ekranda konu adı en az 12rem yer kaplar; sığmazsa rozet ve
     // butonlar alt satıra geçer (yoksa ad harf harf kırılıyordu).
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-3 py-2.5 hover:bg-slate-50">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50">
       <div className="flex min-w-0 flex-1 basis-48 items-center gap-3">
         {/* accentColor: onay kutusunu dersin rengine boyar */}
         <input
@@ -43,7 +43,7 @@ export default function TopicItem({ topic, color, onToggle, onUpdate, onDelete }
         />
         <label
           htmlFor={checkboxId}
-          className={`min-w-0 flex-1 cursor-pointer break-words ${topic.done ? 'text-slate-400 line-through' : 'text-slate-800'}`}
+          className={`min-w-0 flex-1 cursor-pointer break-words ${topic.done ? 'text-slate-400 line-through' : 'text-slate-800 dark:text-slate-200'}`}
         >
           {topic.title}
         </label>
@@ -53,7 +53,7 @@ export default function TopicItem({ topic, color, onToggle, onUpdate, onDelete }
         <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${difficulty.badgeClass}`}>
           {difficulty.label}
         </span>
-        <span className="text-sm whitespace-nowrap text-slate-500">
+        <span className="text-sm whitespace-nowrap text-slate-500 dark:text-slate-400">
           {formatHours(topic.estimatedHours)}
         </span>
 
@@ -62,7 +62,7 @@ export default function TopicItem({ topic, color, onToggle, onUpdate, onDelete }
             type="button"
             onClick={() => setIsEditing(true)}
             aria-label={`${topic.title} konusunu düzenle`}
-            className={`${buttonBase} text-slate-600 hover:bg-slate-200 focus-visible:ring-indigo-500`}
+            className={`${buttonBase} text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 focus-visible:ring-indigo-500`}
           >
             Düzenle
           </button>
@@ -70,7 +70,7 @@ export default function TopicItem({ topic, color, onToggle, onUpdate, onDelete }
             type="button"
             onClick={onDelete}
             aria-label={`${topic.title} konusunu sil`}
-            className={`${buttonBase} text-red-600 hover:bg-red-50 focus-visible:ring-red-500`}
+            className={`${buttonBase} text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 focus-visible:ring-red-500`}
           >
             Sil
           </button>

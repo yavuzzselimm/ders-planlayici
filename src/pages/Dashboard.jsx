@@ -95,11 +95,16 @@ export default function Dashboard({
       </div>
 
       <section className={card} aria-labelledby="upcoming-heading">
-        <h2 id="upcoming-heading" className="mb-4 text-xl font-bold text-slate-900">
+        <h2
+          id="upcoming-heading"
+          className="mb-4 text-xl font-bold text-slate-900 dark:text-slate-100"
+        >
           Yaklaşan sınavlar
         </h2>
         {upcomingList.length === 0 ? (
-          <p className="py-4 text-sm text-slate-500">Tüm sınavların geride kaldı. 🎉</p>
+          <p className="py-4 text-sm text-slate-500 dark:text-slate-400">
+            Tüm sınavların geride kaldı. 🎉
+          </p>
         ) : (
           <ul className="space-y-3">
             {upcomingList.map(({ course, days }) => (
@@ -114,7 +119,7 @@ export default function Dashboard({
       {/* Geçmiş sınavlar varsayılan olarak kapalı; <details> tarayıcının kendi aç/kapa kutusu */}
       {past.length > 0 && (
         <details className={card}>
-          <summary className="cursor-pointer text-xl font-bold text-slate-900 marker:text-slate-400">
+          <summary className="cursor-pointer text-xl font-bold text-slate-900 dark:text-slate-100 marker:text-slate-400">
             Geçmiş sınavlar ({past.length})
           </summary>
           <ul className="mt-4 space-y-3 opacity-70">

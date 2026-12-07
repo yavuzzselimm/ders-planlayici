@@ -59,11 +59,11 @@ export default function Courses({ courses, onAdd, onUpdate, onDelete, onOpen, da
         <div className="mb-4 flex items-center justify-between">
           <h2
             id="courses-heading"
-            className="text-2xl font-extrabold tracking-tight text-slate-900"
+            className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100"
           >
             Derslerim
           </h2>
-          <span className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-semibold text-indigo-700">
+          <span className="rounded-full bg-indigo-50 dark:bg-indigo-500/15 px-3 py-1 text-sm font-semibold text-indigo-700 dark:text-indigo-300">
             {courses.length} ders
           </span>
         </div>

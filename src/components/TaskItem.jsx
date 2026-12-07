@@ -14,7 +14,7 @@ export default function TaskItem({ task, dayOffset = 0, onToggle, onOpenCourse }
 
   return (
     <div
-      className="flex items-start gap-3 rounded-2xl px-3 py-2.5 ring-1 ring-slate-900/5"
+      className="flex items-start gap-3 rounded-2xl px-3 py-2.5 ring-1 ring-slate-900/5 dark:ring-white/10"
       style={{ backgroundColor: withAlpha(course.color, topic.done ? 0.03 : 0.08) }}
     >
       <input
@@ -28,16 +28,16 @@ export default function TaskItem({ task, dayOffset = 0, onToggle, onOpenCourse }
       <div className="min-w-0 flex-1">
         <label
           htmlFor={checkboxId}
-          className={`block cursor-pointer font-semibold break-words ${topic.done ? 'text-slate-400 line-through' : 'text-slate-800'}`}
+          className={`block cursor-pointer font-semibold break-words ${topic.done ? 'text-slate-400 line-through' : 'text-slate-800 dark:text-slate-200'}`}
         >
           {topic.title}
         </label>
-        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
           {/* Ders adına tıklayınca o dersin detayı açılır */}
           <button
             type="button"
             onClick={onOpenCourse}
-            className="inline-flex items-center gap-1.5 rounded font-semibold text-slate-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="inline-flex items-center gap-1.5 rounded font-semibold text-slate-700 dark:text-slate-300 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             <span
               aria-hidden="true"

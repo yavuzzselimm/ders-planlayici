@@ -5,7 +5,7 @@ import { primaryButton } from '../utils/styles'
 const EMPTY_VALUES = { title: '', difficulty: 2, estimatedHours: '1' }
 
 const inputBase =
-  'mt-1 block w-full rounded-xl border bg-white h-11 px-3 text-slate-900 shadow-sm focus:outline-none focus:ring-2'
+  'mt-1 block w-full rounded-xl border bg-white dark:bg-slate-900 h-11 px-3 text-slate-900 dark:text-slate-100 shadow-sm focus:outline-none focus:ring-2'
 
 // Konu ekleme ve satır içi düzenleme için ortak form.
 // Sayfada aynı anda birden fazla TopicForm olabilir (ekleme + düzenleme); bu yüzden
@@ -47,13 +47,16 @@ export default function TopicForm({ initialTopic, onSubmit, onCancel }) {
   }
 
   const inputClass = (field) =>
-    `${inputBase} ${errors[field] ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 focus:ring-indigo-300'}`
+    `${inputBase} ${errors[field] ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 dark:border-slate-600 focus:ring-indigo-300'}`
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-[1fr_120px_110px]">
         <div>
-          <label htmlFor={`${id}-title`} className="block text-sm font-medium text-slate-700">
+          <label
+            htmlFor={`${id}-title`}
+            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+          >
             Konu
           </label>
           <input
@@ -71,7 +74,10 @@ export default function TopicForm({ initialTopic, onSubmit, onCancel }) {
         </div>
 
         <div>
-          <label htmlFor={`${id}-difficulty`} className="block text-sm font-medium text-slate-700">
+          <label
+            htmlFor={`${id}-difficulty`}
+            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+          >
             Zorluk
           </label>
           <select
@@ -89,7 +95,10 @@ export default function TopicForm({ initialTopic, onSubmit, onCancel }) {
         </div>
 
         <div>
-          <label htmlFor={`${id}-hours`} className="block text-sm font-medium text-slate-700">
+          <label
+            htmlFor={`${id}-hours`}
+            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+          >
             Süre (saat)
           </label>
           <input
@@ -108,12 +117,12 @@ export default function TopicForm({ initialTopic, onSubmit, onCancel }) {
       </div>
 
       {errors.title && (
-        <p id={`${id}-title-error`} className="text-sm text-red-600">
+        <p id={`${id}-title-error`} className="text-sm text-red-600 dark:text-red-400">
           {errors.title}
         </p>
       )}
       {errors.estimatedHours && (
-        <p id={`${id}-hours-error`} className="text-sm text-red-600">
+        <p id={`${id}-hours-error`} className="text-sm text-red-600 dark:text-red-400">
           {errors.estimatedHours}
         </p>
       )}
@@ -126,7 +135,7 @@ export default function TopicForm({ initialTopic, onSubmit, onCancel }) {
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            className="rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 transition hover:bg-slate-50 dark:hover:bg-slate-800/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
           >
             İptal
           </button>

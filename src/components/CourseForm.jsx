@@ -7,7 +7,7 @@ import { primaryButton } from '../utils/styles'
 const EMPTY_VALUES = { name: '', color: COURSE_COLORS[0].value, examDate: '' }
 
 const inputBase =
-  'mt-1 block w-full rounded-xl border bg-white h-11 px-3 text-slate-900 shadow-sm focus:outline-none focus:ring-2'
+  'mt-1 block w-full rounded-xl border bg-white dark:bg-slate-900 h-11 px-3 text-slate-900 dark:text-slate-100 shadow-sm focus:outline-none focus:ring-2'
 
 // Ders ekleme ve düzenleme için ortak form.
 // initialCourse verilirse "düzenleme modu"nda açılır. Üst bileşen, düzenlenen ders değişince
@@ -40,7 +40,7 @@ export default function CourseForm({ initialCourse, onSubmit, onCancel }) {
   }
 
   const inputClass = (field) =>
-    `${inputBase} ${errors[field] ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 focus:ring-indigo-300'}`
+    `${inputBase} ${errors[field] ? 'border-red-400 focus:ring-red-300' : 'border-slate-300 dark:border-slate-600 focus:ring-indigo-300'}`
   const showPastWarning = !errors.examDate && isPastDate(values.examDate)
 
   return (
@@ -52,13 +52,16 @@ export default function CourseForm({ initialCourse, onSubmit, onCancel }) {
         >
           {isEditing ? '✏️' : '📝'}
         </span>
-        <h2 className="text-xl font-bold text-slate-900">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
           {isEditing ? 'Dersi Düzenle' : 'Yeni Ders'}
         </h2>
       </div>
 
       <div>
-        <label htmlFor="course-name" className="block text-sm font-medium text-slate-700">
+        <label
+          htmlFor="course-name"
+          className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+        >
           Ders adı
         </label>
         <input
@@ -74,7 +77,7 @@ export default function CourseForm({ initialCourse, onSubmit, onCancel }) {
           className={inputClass('name')}
         />
         {errors.name && (
-          <p id="course-name-error" className="mt-1 text-sm text-red-600">
+          <p id="course-name-error" className="mt-1 text-sm text-red-600 dark:text-red-400">
             {errors.name}
           </p>
         )}
@@ -82,11 +85,16 @@ export default function CourseForm({ initialCourse, onSubmit, onCancel }) {
 
       <div>
         <ColorPicker value={values.color} onChange={(color) => updateField('color', color)} />
-        {errors.color && <p className="mt-1 text-sm text-red-600">{errors.color}</p>}
+        {errors.color && (
+          <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.color}</p>
+        )}
       </div>
 
       <div>
-        <label htmlFor="exam-date" className="block text-sm font-medium text-slate-700">
+        <label
+          htmlFor="exam-date"
+          className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+        >
           Sınav tarihi
         </label>
         <input
@@ -101,12 +109,12 @@ export default function CourseForm({ initialCourse, onSubmit, onCancel }) {
           className={inputClass('examDate')}
         />
         {errors.examDate && (
-          <p id="exam-date-error" className="mt-1 text-sm text-red-600">
+          <p id="exam-date-error" className="mt-1 text-sm text-red-600 dark:text-red-400">
             {errors.examDate}
           </p>
         )}
         {showPastWarning && (
-          <p id="exam-date-warning" className="mt-1 text-sm text-amber-700">
+          <p id="exam-date-warning" className="mt-1 text-sm text-amber-700 dark:text-amber-300">
             Bu tarih geçmişte kaldı. Yine de kaydedebilirsin.
           </p>
         )}
@@ -120,7 +128,7 @@ export default function CourseForm({ initialCourse, onSubmit, onCancel }) {
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            className="rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 transition hover:bg-slate-50 dark:hover:bg-slate-800/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
           >
             İptal
           </button>

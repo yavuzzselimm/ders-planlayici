@@ -35,7 +35,7 @@ export default function CourseDetail({
       <button
         type="button"
         onClick={onBack}
-        className="-ml-2 rounded-xl px-3 py-1.5 text-sm font-semibold text-indigo-700 transition hover:bg-white/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        className="-ml-2 rounded-xl px-3 py-1.5 text-sm font-semibold text-indigo-700 dark:text-indigo-300 transition hover:bg-white/70 dark:hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
       >
         ← Geri
       </button>
@@ -59,7 +59,7 @@ export default function CourseDetail({
               <span>
                 Sınav: <time dateTime={course.examDate}>{formatDate(course.examDate)}</time>
               </span>
-              <span className="rounded-full bg-white/90 p-0.5">
+              <span className="inline-flex rounded-full bg-white/90 p-0.5 dark:bg-slate-900 dark:p-0">
                 <CountdownBadge examDate={course.examDate} />
               </span>
             </p>
@@ -81,10 +81,10 @@ export default function CourseDetail({
 
       <section aria-labelledby="topics-heading" className={`space-y-5 ${card}`}>
         <div className="flex items-center justify-between">
-          <h3 id="topics-heading" className="text-xl font-bold text-slate-900">
+          <h3 id="topics-heading" className="text-xl font-bold text-slate-900 dark:text-slate-100">
             Konular
           </h3>
-          <span className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-semibold text-indigo-700">
+          <span className="rounded-full bg-indigo-50 dark:bg-indigo-500/15 px-3 py-1 text-sm font-semibold text-indigo-700 dark:text-indigo-300">
             {total} konu
           </span>
         </div>

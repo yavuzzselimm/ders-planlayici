@@ -66,9 +66,21 @@ export const MAX_TOPIC_HOURS = DAILY_STUDY_LIMIT_HOURS
 // Zorluk seviyeleri. Rozet sınıfları burada TAM yazılı; Tailwind derlerken bunları görebilsin
 // diye `bg-${renk}-100` gibi birleştirme yapmıyoruz.
 export const DIFFICULTY_LEVELS = [
-  { value: 1, label: 'Kolay', badgeClass: 'bg-emerald-100 text-emerald-800' },
-  { value: 2, label: 'Orta', badgeClass: 'bg-amber-100 text-amber-800' },
-  { value: 3, label: 'Zor', badgeClass: 'bg-red-100 text-red-800' },
+  {
+    value: 1,
+    label: 'Kolay',
+    badgeClass: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300',
+  },
+  {
+    value: 2,
+    label: 'Orta',
+    badgeClass: 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300',
+  },
+  {
+    value: 3,
+    label: 'Zor',
+    badgeClass: 'bg-red-100 dark:bg-red-500/20 text-red-800 dark:text-red-300',
+  },
 ]
 
 export function getDifficulty(value) {

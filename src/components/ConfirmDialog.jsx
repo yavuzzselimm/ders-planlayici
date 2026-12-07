@@ -29,21 +29,21 @@ export default function ConfirmDialog({
         if (event.target === dialogRef.current) onCancel()
       }}
       aria-labelledby="confirm-title"
-      className="m-auto w-[min(26rem,calc(100%-2rem))] rounded-3xl bg-white p-0 shadow-2xl backdrop:bg-slate-900/40 backdrop:backdrop-blur-sm"
+      className="m-auto w-[min(26rem,calc(100%-2rem))] rounded-3xl bg-white dark:bg-slate-900 p-0 shadow-2xl backdrop:bg-slate-900/40 backdrop:backdrop-blur-sm"
     >
       <div className="p-6">
         <div className="flex items-start gap-4">
           <span
             aria-hidden="true"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-red-100 text-xl"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-red-100 dark:bg-red-500/20 text-xl"
           >
             ⚠️
           </span>
           <div>
-            <h2 id="confirm-title" className="text-lg font-bold text-slate-900">
+            <h2 id="confirm-title" className="text-lg font-bold text-slate-900 dark:text-slate-100">
               {title}
             </h2>
-            <p className="mt-1 text-sm text-slate-600">{message}</p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{message}</p>
           </div>
         </div>
         <div className="mt-6 flex justify-end gap-2">
@@ -52,7 +52,7 @@ export default function ConfirmDialog({
             type="button"
             autoFocus
             onClick={onCancel}
-            className="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 transition hover:bg-slate-200 dark:hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             Vazgeç
           </button>
