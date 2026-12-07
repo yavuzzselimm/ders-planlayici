@@ -1,3 +1,4 @@
+import CountdownBadge from './CountdownBadge'
 import ProgressBar from './ProgressBar'
 import { getCourseProgress } from '../utils/dataModel'
 import { formatDate } from '../utils/dateHelpers'
@@ -17,8 +18,11 @@ export default function CourseCard({ course, isEditing, onEdit, onDelete, onOpen
 
       <div className="flex flex-1 flex-col p-4">
         <h3 className="font-semibold break-words text-slate-800">{course.name}</h3>
-        <p className="mt-1 text-sm text-slate-500">
-          Sınav: <time dateTime={course.examDate}>{formatDate(course.examDate)}</time>
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
+          <span>
+            Sınav: <time dateTime={course.examDate}>{formatDate(course.examDate)}</time>
+          </span>
+          <CountdownBadge examDate={course.examDate} />
         </p>
 
         <div className="mt-3">

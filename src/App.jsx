@@ -1,13 +1,24 @@
 import { useState } from 'react'
+import NavTabs from './components/NavTabs'
 import CourseDetail from './pages/CourseDetail'
 import Courses from './pages/Courses'
+import Dashboard from './pages/Dashboard'
 import { useLocalStorage } from './hooks/useLocalStorage'
-import { STORAGE_KEY, createCourse, createEmptyData, createTopic, normalizeData } from './utils/dataModel'
+import {
+  STORAGE_KEY,
+  createCourse,
+  createEmptyData,
+  createTopic,
+  normalizeData,
+} from './utils/dataModel'
 
 export default function App() {
   // Tüm uygulama verisi tek bir state'te ve tek bir LocalStorage anahtarında.
   const [data, setData] = useLocalStorage(STORAGE_KEY, createEmptyData, normalizeData)
-  // Router henüz yok (Aşama 6'da opsiyonel): açık olan dersin id'si varsa detay ekranını gösteriyoruz.
+  // Router henüz yok (Aşama 6'da opsiyonel). Ekran seçimi iki state ile yapılıyor:
+  // view: hangi sekme açık ('dashboard' | 'courses')
+  // openCourseId: doluysa sekmenin yerine o dersin detayı gösterilir; "geri" deyince aynı sekmeye dönülür.
+  const [view, setView] = useState('dashboard')
   const [openCourseId, setOpenCourseId] = useState(null)
   const openCourse = data.courses.find((course) => course.id === openCourseId) ?? null
 
@@ -34,12 +45,20 @@ export default function App() {
   }
 
   function deleteCourse(courseId) {
-    setData((prev) => ({ ...prev, courses: prev.courses.filter((course) => course.id !== courseId) }))
+    setData((prev) => ({
+      ...prev,
+      courses: prev.courses.filter((course) => course.id !== courseId),
+    }))
   }
 
   function openCourseDetail(courseId) {
     setOpenCourseId(courseId)
     window.scrollTo({ top: 0 })
+  }
+
+  function changeView(nextView) {
+    setView(nextView)
+    setOpenCourseId(null) // sekmeye tıklanınca açık detay kapanır
   }
 
   // --- Konu işlemleri (açık olan ders üzerinde) ---
@@ -66,11 +85,14 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-5xl px-4 py-5">
-          <h1 className="text-2xl font-bold tracking-tight">Ders Planlayıcı</h1>
-          <p className="mt-0.5 text-sm text-slate-500">
-            Derslerini ve sınav tarihlerini tek yerde tut.
-          </p>
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">Ders Planlayıcı</h1>
+            <p className="mt-0.5 text-sm text-slate-500">
+              Derslerini ve sınav tarihlerini tek yerde tut.
+            </p>
+          </div>
+          <NavTabs activeView={openCourse ? null : view} onChange={changeView} />
         </div>
       </header>
 
@@ -83,6 +105,12 @@ export default function App() {
             onToggleTopic={toggleTopic}
             onUpdateTopic={editTopic}
             onDeleteTopic={deleteTopic}
+          />
+        ) : view === 'dashboard' ? (
+          <Dashboard
+            courses={data.courses}
+            onOpenCourse={openCourseDetail}
+            onGoToCourses={() => changeView('courses')}
           />
         ) : (
           <Courses

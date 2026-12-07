@@ -40,3 +40,23 @@ export function formatDate(dateStr) {
   if (!date) return 'Tarih yok'
   return date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
 }
+
+const MS_PER_DAY = 24 * 60 * 60 * 1000
+
+// Bugünden verilen tarihe kaç gün kaldığını döner: bugün 0, yarın 1, dün -1. Geçersizse null.
+// İki tarih de yerel gece yarısında olduğu için fark tam gün sayısıdır. Yaz saati geçişinde
+// bir gün 23 ya da 25 saat sürebilir; Math.round bu 1 saatlik sapmayı yok eder.
+export function daysUntil(dateStr, today = startOfToday()) {
+  const date = parseLocalDate(dateStr)
+  if (!date) return null
+  return Math.round((date - today) / MS_PER_DAY)
+}
+
+// Kalan günü okunur metne çevirir: "Bugün", "Yarın", "12 gün kaldı", "3 gün önce".
+export function formatDaysLeft(days) {
+  if (days === null) return 'Tarih yok'
+  if (days === 0) return 'Bugün'
+  if (days === 1) return 'Yarın'
+  if (days < 0) return `${Math.abs(days)} gün önce`
+  return `${days} gün kaldı`
+}

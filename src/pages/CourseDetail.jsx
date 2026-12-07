@@ -1,3 +1,4 @@
+import CountdownBadge from '../components/CountdownBadge'
 import ProgressBar from '../components/ProgressBar'
 import TopicForm from '../components/TopicForm'
 import TopicList from '../components/TopicList'
@@ -27,7 +28,7 @@ export default function CourseDetail({
         onClick={onBack}
         className="rounded-md text-sm font-medium text-blue-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
-        ← Derslerim
+        ← Geri
       </button>
 
       <section className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
@@ -35,8 +36,11 @@ export default function CourseDetail({
         <div className="space-y-4 p-5">
           <div>
             <h2 className="text-xl font-bold break-words text-slate-900">{course.name}</h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Sınav: <time dateTime={course.examDate}>{formatDate(course.examDate)}</time>
+            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
+              <span>
+                Sınav: <time dateTime={course.examDate}>{formatDate(course.examDate)}</time>
+              </span>
+              <CountdownBadge examDate={course.examDate} />
             </p>
           </div>
 
