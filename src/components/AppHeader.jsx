@@ -3,7 +3,7 @@ import ThemeToggle from './ThemeToggle'
 
 // Üst başlık: logo, uygulama adı ve sekmeler.
 // sticky + backdrop-blur: sayfa kayarken başlık üstte kalır, arkası buzlu cam gibi görünür.
-export default function AppHeader({ activeView, onChangeView, themePreference, onCycleTheme }) {
+export default function AppHeader({ activeView, onChangeView, theme, onToggleTheme }) {
   return (
     <header className="sticky top-0 z-10 border-b border-white/60 dark:border-white/10 bg-white/70 dark:bg-slate-900/70 backdrop-blur-lg">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -25,7 +25,7 @@ export default function AppHeader({ activeView, onChangeView, themePreference, o
         </div>
         <div className="flex items-center gap-2">
           <NavTabs activeView={activeView} onChange={onChangeView} />
-          <ThemeToggle preference={themePreference} onCycle={onCycleTheme} />
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
       </div>
     </header>

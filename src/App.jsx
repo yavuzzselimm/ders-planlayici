@@ -24,7 +24,7 @@ export default function App() {
     deleteTopic,
   } = useCourses()
 
-  const { preference: themePreference, cycleTheme } = useTheme()
+  const { theme, toggleTheme } = useTheme()
 
   // Hangi ekranın açık olduğu adresten (#/plan, #/ders/<id> ...) okunur; böylece tarayıcının
   // geri/ileri tuşları uygulama içinde çalışır.
@@ -128,8 +128,8 @@ export default function App() {
       <AppHeader
         activeView={route.view}
         onChangeView={changeView}
-        themePreference={themePreference}
-        onCycleTheme={cycleTheme}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
       <main>{renderPage()}</main>
     </div>

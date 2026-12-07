@@ -16,15 +16,13 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <!-- Tema tercihini React yüklenmeden ÖNCE uygula; yoksa koyu temada sayfa bir an beyaz parlar.
-         Tercih useTheme hook'u tarafından "planlayici-theme" anahtarına JSON olarak kaydedilir:
-         "system" (ya da kayıt yok) ise işletim sisteminin ayarına bakılır. -->
+    <!-- Karanlık mod tercihini React yüklenmeden ÖNCE uygula; yoksa sayfa bir an beyaz parlar.
+         Tercih useTheme hook'u tarafından "planlayici-theme" anahtarına JSON olarak kaydedilir. -->
     <script>
       try {
         var theme = JSON.parse(localStorage.getItem('planlayici-theme'))
         var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        var followSystem = theme !== 'light' && theme !== 'dark'
-        if (theme === 'dark' || (followSystem && prefersDark)) {
+        if (theme === 'dark' || (theme === null && prefersDark)) {
           document.documentElement.classList.add('dark')
         }
       } catch (error) {}
