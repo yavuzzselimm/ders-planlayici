@@ -65,3 +65,11 @@ export function formatDaysLeft(days) {
 export function formatToday(today = startOfToday()) {
   return today.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' })
 }
+
+// Date -> "YYYY-MM-DD" (YEREL saate göre). toISOString() kullanmıyoruz çünkü o UTC'ye çevirir
+// ve Türkiye'de gece yarısı bir önceki güne kayar.
+export function toISODate(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${month}-${day}`
+}

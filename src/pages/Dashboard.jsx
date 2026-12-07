@@ -2,9 +2,11 @@ import DashboardHero from '../components/DashboardHero'
 import EmptyState from '../components/EmptyState'
 import ExamRow from '../components/ExamRow'
 import StatTile from '../components/StatTile'
+import TodayTasks from '../components/TodayTasks'
 import { formatHours } from '../utils/dataModel'
-import { formatDaysLeft, formatToday, startOfToday } from '../utils/dateHelpers'
+import { formatDaysLeft, formatToday, startOfToday, toISODate } from '../utils/dateHelpers'
 import { getOverallProgress, getRemainingHours, groupCoursesByExam } from '../utils/examStats'
+import { buildStudyPlan } from '../utils/planner'
 import { card } from '../utils/styles'
 
 // Yaklaşan sınav sayısına göre karşılama cümlesi
@@ -13,8 +15,14 @@ function getSummary(upcomingCount) {
   return `${upcomingCount} yaklaşan sınavın var. Planlı çalışmaya devam, başaracaksın!`
 }
 
-// Panel ekranı: karşılama, istatistikler, yaklaşan ve geçmiş sınavlar.
-export default function Dashboard({ courses, onOpenCourse, onGoToCourses }) {
+// Panel ekranı: karşılama, bugünün görevleri, istatistikler, yaklaşan ve geçmiş sınavlar.
+export default function Dashboard({
+  courses,
+  onToggleTopic,
+  onOpenCourse,
+  onGoToCourses,
+  onGoToPlan,
+}) {
   const today = startOfToday()
 
   if (courses.length === 0) {
@@ -35,6 +43,8 @@ export default function Dashboard({ courses, onOpenCourse, onGoToCourses }) {
   // Tarihi olmayan dersler de sınav listesinde görünsün diye en alta ekliyoruz.
   const upcomingList = [...upcoming, ...undated]
   const next = upcoming[0]
+  const studyPlan = buildStudyPlan(courses, today)
+  const todayTasks = studyPlan.byDate[toISODate(today)] ?? []
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
@@ -42,6 +52,15 @@ export default function Dashboard({ courses, onOpenCourse, onGoToCourses }) {
         todayLabel={formatToday(today)}
         summary={getSummary(upcoming.length)}
         percent={overall.percent}
+      />
+
+      <TodayTasks
+        tasks={todayTasks}
+        eves={studyPlan.evesByDate[toISODate(today)] ?? []}
+        unscheduled={studyPlan.unscheduled}
+        onToggleTopic={onToggleTopic}
+        onOpenCourse={onOpenCourse}
+        onGoToPlan={onGoToPlan}
       />
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

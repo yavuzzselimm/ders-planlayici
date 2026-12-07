@@ -58,7 +58,10 @@ export function validateCourse({ name, color, examDate }) {
 // ---------- Konular (Aşama 2) ----------
 
 export const MAX_TOPIC_TITLE_LENGTH = 80
-export const MAX_TOPIC_HOURS = 100
+// Bir günde en fazla bu kadar saat çalışma planlanır (planner.js kullanır).
+export const DAILY_STUDY_LIMIT_HOURS = 8
+// Planlayıcı konuları bölmediği için bir konu bir güne sığmalı; daha uzunsa parçalara bölünmeli.
+export const MAX_TOPIC_HOURS = DAILY_STUDY_LIMIT_HOURS
 
 // Zorluk seviyeleri. Rozet sınıfları burada TAM yazılı; Tailwind derlerken bunları görebilsin
 // diye `bg-${renk}-100` gibi birleştirme yapmıyoruz.
@@ -91,7 +94,7 @@ export function validateTopic({ title, difficulty, estimatedHours }) {
   if (!Number.isFinite(estimatedHours) || estimatedHours <= 0)
     errors.estimatedHours = 'Süre 0’dan büyük bir sayı olmalı.'
   else if (estimatedHours > MAX_TOPIC_HOURS)
-    errors.estimatedHours = `Süre en fazla ${MAX_TOPIC_HOURS} saat olabilir.`
+    errors.estimatedHours = `Süre en fazla ${MAX_TOPIC_HOURS} saat olabilir; daha uzunsa konuyu parçalara böl.`
 
   return errors
 }
@@ -123,6 +126,8 @@ function normalizeTopic(topic) {
   return {
     ...topic,
     done: topic.done === true,
+    // doneAt sadece bitmiş konuda anlamlı (hangi gün bitirildi, "YYYY-MM-DD")
+    doneAt: topic.done === true && typeof topic.doneAt === 'string' ? topic.doneAt : undefined,
     difficulty: getDifficulty(topic.difficulty).value,
     estimatedHours: Number.isFinite(hours) && hours > 0 ? hours : 1,
   }

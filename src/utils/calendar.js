@@ -1,15 +1,8 @@
 // Aylık takvim hesapları. Bileşenden ayrı tutuyoruz ki Node ile test edilebilsin.
+import { toISODate } from './dateHelpers'
 
 // Türkiye'de hafta Pazartesi başlar.
 export const WEEKDAY_LABELS = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz']
-
-// Date -> "YYYY-MM-DD" (YEREL saate göre). toISOString() kullanmıyoruz çünkü o UTC'ye çevirir
-// ve Türkiye'de gece yarısı bir önceki güne kayar.
-export function toISODate(date) {
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${date.getFullYear()}-${month}-${day}`
-}
 
 // Takvimde gösterilecek günler: ayın ilk haftasının Pazartesi'sinden başlayıp tam haftalar.
 // month 0'dan başlar (0 = Ocak). Sonuç 28, 35 ya da 42 günlük bir dizi olur.

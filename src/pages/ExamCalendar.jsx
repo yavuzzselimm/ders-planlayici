@@ -7,9 +7,8 @@ import {
   getMonthGrid,
   groupExamsByDate,
   shiftMonth,
-  toISODate,
 } from '../utils/calendar'
-import { daysUntil, startOfToday } from '../utils/dateHelpers'
+import { daysUntil, startOfToday, toISODate } from '../utils/dateHelpers'
 import { card } from '../utils/styles'
 
 const navButton =

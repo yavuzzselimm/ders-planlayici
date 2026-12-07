@@ -2,6 +2,7 @@
 // Aktif sekme aria-current ile ekran okuyuculara da bildirilir.
 const TABS = [
   { id: 'dashboard', label: 'Panel' },
+  { id: 'plan', label: 'Plan' },
   { id: 'courses', label: 'Dersler' },
   { id: 'calendar', label: 'Takvim' },
 ]
