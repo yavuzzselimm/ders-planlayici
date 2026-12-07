@@ -1,15 +1,25 @@
 import { useRef, useState } from 'react'
 import ConfirmDialog from './ConfirmDialog'
-import { backupFileName, parseBackup, serializeBackup } from '../utils/backup'
+import { MAX_BACKUP_BYTES, backupFileName, parseBackup, serializeBackup } from '../utils/backup'
 import { card } from '../utils/styles'
 
 const buttonClass =
   'rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 transition hover:bg-slate-200 dark:hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500'
 
+// Onay penceresindeki metin. Hatalı olduğu için atlanan ders/konu varsa kullanıcıya söyler.
+function restoreMessage(currentCount, { data, skipped }) {
+  const parts = []
+  if (skipped.courses > 0) parts.push(`${skipped.courses} ders`)
+  if (skipped.topics > 0) parts.push(`${skipped.topics} konu`)
+  const skippedNote =
+    parts.length > 0 ? ` Yedekteki ${parts.join(' ve ')} hatalı olduğu için alınmayacak.` : ''
+  return `Şu anki ${currentCount} ders silinecek, yerine yedekteki ${data.courses.length} ders gelecek.${skippedNote} Bu işlem geri alınamaz.`
+}
+
 // Verileri JSON dosyasına yedekleme ve dosyadan geri yükleme.
 export default function BackupPanel({ data, onRestore }) {
   const fileInputRef = useRef(null)
-  const [pendingData, setPendingData] = useState(null) // onay bekleyen yedek
+  const [pending, setPending] = useState(null) // onay bekleyen yedek: { data, skipped }
   const [status, setStatus] = useState(null) // { type: 'error' | 'success', text }
 
   // Dışa aktar: veriyi bir Blob'a (bellekteki dosya) koyup geçici bir link ile indiriyoruz.
@@ -29,8 +39,13 @@ export default function BackupPanel({ data, onRestore }) {
     const file = event.target.files[0]
     event.target.value = '' // aynı dosya tekrar seçilebilsin
     if (!file) return
+    // Boyutu dosyayı okumadan ÖNCE kontrol ediyoruz: dev bir dosyayı okumak sayfayı dondurabilir.
+    if (file.size > MAX_BACKUP_BYTES) {
+      setStatus({ type: 'error', text: 'Dosya çok büyük; bu bir Ders Planlayıcı yedeği olamaz.' })
+      return
+    }
     try {
-      setPendingData(parseBackup(await file.text()))
+      setPending(parseBackup(await file.text()))
       setStatus(null)
     } catch (error) {
       setStatus({ type: 'error', text: error.message })
@@ -38,12 +53,12 @@ export default function BackupPanel({ data, onRestore }) {
   }
 
   function confirmRestore() {
-    onRestore(pendingData)
+    onRestore(pending.data)
     setStatus({
       type: 'success',
-      text: `Yedek geri yüklendi: ${pendingData.courses.length} ders.`,
+      text: `Yedek geri yüklendi: ${pending.data.courses.length} ders.`,
     })
-    setPendingData(null)
+    setPending(null)
   }
 
   return (
@@ -83,15 +98,12 @@ export default function BackupPanel({ data, onRestore }) {
       )}
 
       <ConfirmDialog
-        open={pendingData !== null}
+        open={pending !== null}
         title="Yedek geri yüklensin mi?"
-        message={
-          pendingData &&
-          `Şu anki ${data.courses.length} ders silinecek, yerine yedekteki ${pendingData.courses.length} ders gelecek. Bu işlem geri alınamaz.`
-        }
+        message={pending && restoreMessage(data.courses.length, pending)}
         confirmLabel="Geri yükle"
         onConfirm={confirmRestore}
-        onCancel={() => setPendingData(null)}
+        onCancel={() => setPending(null)}
       />
     </section>
   )
