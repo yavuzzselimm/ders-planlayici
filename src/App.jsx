@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import AppHeader from './components/AppHeader'
 import { useCourses } from './hooks/useCourses'
+import { pathForCourse, pathForView, useHashRoute } from './hooks/useHashRoute'
 import { useTheme } from './hooks/useTheme'
 import CourseDetail from './pages/CourseDetail'
 import Courses from './pages/Courses'
@@ -25,22 +26,29 @@ export default function App() {
 
   const { theme, toggleTheme } = useTheme()
 
-  // Router yok; ekran seçimi state ile yapılıyor:
-  // view: hangi sekme açık ('dashboard' | 'plan' | 'courses' | 'calendar')
-  // openCourseId: doluysa sekmenin yerine o dersin detayı gösterilir; "geri" deyince aynı sekmeye dönülür.
-  const [view, setView] = useState('dashboard')
-  const [openCourseId, setOpenCourseId] = useState(null)
+  // Hangi ekranın açık olduğu adresten (#/plan, #/ders/<id> ...) okunur; böylece tarayıcının
+  // geri/ileri tuşları uygulama içinde çalışır.
+  // route.view: 'dashboard' | 'plan' | 'courses' | 'calendar' | 'course' (ders detayı)
+  const { route, navigate, goBack } = useHashRoute()
   const [calendarMonth, setCalendarMonth] = useState(null) // null = bu ay
-  const openCourse = courses.find((course) => course.id === openCourseId) ?? null
+  const openCourse =
+    route.view === 'course'
+      ? (courses.find((course) => course.id === route.courseId) ?? null)
+      : null
+  const courseNotFound = route.view === 'course' && !openCourse
+
+  // Adresteki ders yoksa (silinmiş ya da adres elle bozulmuş) Dersler'e yönlendir.
+  useEffect(() => {
+    if (courseNotFound) navigate(pathForView('courses'), { replace: true })
+  }, [courseNotFound, navigate])
 
   function openCourseDetail(courseId) {
-    setOpenCourseId(courseId)
+    navigate(pathForCourse(courseId))
     window.scrollTo({ top: 0 })
   }
 
   function changeView(nextView) {
-    setView(nextView)
-    setOpenCourseId(null) // sekmeye tıklanınca açık detay kapanır
+    navigate(pathForView(nextView))
   }
 
   const goToCourses = () => changeView('courses')
@@ -51,7 +59,7 @@ export default function App() {
       return (
         <CourseDetail
           course={openCourse}
-          onBack={() => setOpenCourseId(null)}
+          onBack={() => goBack(pathForView('courses'))}
           onAddTopic={(values) => addTopic(openCourse.id, values)}
           onToggleTopic={(topicId) => toggleTopic(openCourse.id, topicId)}
           onUpdateTopic={(topicId, values) => editTopic(openCourse.id, topicId, values)}
@@ -59,7 +67,7 @@ export default function App() {
         />
       )
     }
-    switch (view) {
+    switch (route.view) {
       case 'plan':
         return (
           <WeeklyPlan
@@ -118,7 +126,7 @@ export default function App() {
       </div>
 
       <AppHeader
-        activeView={openCourse ? null : view}
+        activeView={route.view}
         onChangeView={changeView}
         theme={theme}
         onToggleTheme={toggleTheme}
