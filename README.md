@@ -85,54 +85,29 @@ sayfa yönlendirmesi küçük bir özel hook (`useHashRoute`) ile yapıldı.
 
 ## 🤖 Yapay Zeka Kullanımı
 
-Projede yapay zeka asistanı olarak **Claude** kullanıldı. Her aşamada isteği ben yazdım,
-Claude kodu üretti ve açıkladı; sonucu tarayıcıda deneyip neyin yanlış olduğunu ben söyledim
-ve kararları ben verdim. Aşağıda hangi aşamada, ne amaçla kullanıldığı ve neyin
-doğrulandığı / düzeltildiği var.
+Projede yapay zeka asistanı olarak **Claude** kullanıldı. Ne yapılacağına ben karar verdim ve
+isteklerimi yazdım; Claude kodu üretti ve açıkladı. Her sonucu tarayıcıda deneyip
+gerektiğinde düzelttirdim.
 
-### Aşamalara göre
+| Aşama | Ne istedim | Sonuç |
+|---|---|---|
+| **Planlama** | Yönergeye uygun bir proje fikri; ekranlar, veri modeli ve yol haritası | Ders planlayıcısı fikri ve aşamalı plan |
+| **Kurulum ve dersler** | Vite + React + Tailwind iskeleti; dersleri ekleme, düzenleme, silme ve LocalStorage'a kaydetme | `useLocalStorage` hook'u ve ders bileşenleri |
+| **Konular ve panel** | Konu ve ilerleme takibi; sınava kalan günü gösteren bir panel | İlerleme çubukları, geri sayım rozetleri, panel |
+| **Tasarım** | Sitenin daha canlı ve renkli görünmesi | Yeni tasarım, açık renklerde otomatik okunur yazı rengi |
+| **Çalışma planı** | Konuların sınav tarihlerine göre günlere dağıtılması; günde en fazla 8 saat, sınavdan önceki gün sadece o ders | Planlayıcı algoritması (benim geri bildirimlerimle iki kez yeniden tasarlandı) |
+| **Cilalama** | Silmeden önce onay, JSON yedekleme, karanlık mod, erişilebilirlik | Onay penceresi, yedekleme paneli, karanlık tema |
+| **Hata ayıklama** | Karanlık temada kaymış rozet, geri tuşunun uygulamadan çıkması, hatalı yedek dosyaları | Sebepler bulunup düzeltildi; geri tuşu için ek paket yerine küçük bir hook seçtim |
+| **Ek özellik** | Sınav takvimi ekranı | Aylık takvim görünümü |
+| **Dokümantasyon** | README ve ekran görüntüleri | Bu dosya |
 
-| Aşama | Amaç | İstem (özet) | Sonuç ve doğrulama |
-|---|---|---|---|
-| **Planlama** | Fikir, ekranlar, veri modeli | "Yönergeye uygun proje fikirleri", "Detaylı plan çıkar" | Ders planlayıcısı seçildi; ekranlar, LocalStorage veri modeli ve aşamalı yol haritası yazıldı |
-| **Kurulum** | Proje iskeleti | "Planı oku ve kodlamaya başla" | Vite + React + Tailwind v4 iskeleti; `npm run dev` ile çalıştığı doğrulandı |
-| **Ders CRUD** | Bileşen + hook üretimi | Aynı istem | `useLocalStorage`, `CourseForm`, `CourseCard` vb. Ekle / yenile / düzenle / sil / bozuk veri dahil 14 senaryo tarayıcıda denendi |
-| **Konular** | Bileşen üretimi + hata ayıklama | "Devam" | Mobilde konu adının harf harf kırılması ve "4.5" yazımı fark edilip düzeltildi |
-| **Geri sayım ve panel** | Tarih hesapları | "Devam" | `daysUntil` 13 senaryoda, 3 farklı saat diliminde test edildi (UTC kayması tuzağına karşı) |
-| **Tasarım** | Stil önerisi | "Site göze hitap etmiyor" → tarz soruldu, "canlı ve renkli" seçtim | Yeni tasarım. Açık renklerde (sarı) okunmayan yazı için otomatik yazı rengi; aynı elemanda çakışan Tailwind sınıfları yakalandı |
-| **Planlayıcı** | Algoritma | "Kaldığımız yerden devam edelim" (yol haritasındaki sıradaki aşama) | İlk sürüm; Node ile 16 senaryo |
-| **Planlayıcı (düzeltme)** | Hata ayıklama | "Kimse günde 15 saat çalışamaz, 8 saatle sınırla; sonraki günler boş kalıyor" | Kök neden bulundu: her dersin ilk konusu bugüne düşüyordu. Tek takvimli algoritmaya geçildi |
-| **Planlayıcı (yeniden tasarım)** | Algoritma tasarımı | "Sınav tarihine göre planlayalım; sınavdan önceki gün sadece o ders olsun" | Kuralları ben belirledim, Claude uyguladı. 13 senaryo + 500 rastgele senaryo × 3 saat dilimi |
-| **Plan (düzeltme)** | Hata ayıklama | "'Sınava 5 gün kaldı' her günde aynı yazıyor" | Kalan gün artık kartın kendi gününe göre hesaplanıyor; sınav öncesi güne motive edici not |
-| **Cilalama** | Onay penceresi, yedekleme, erişilebilirlik | "Devam" | `<dialog>` ile onay; dışa → içe aktarım verinin birebir aynısını verdi; başlık sırası düzeltildi |
-| **Karanlık mod** | Stil + hook | "Önce commit, sonra karanlık mod" | 30 dosyada `dark:` sınıfları; sayfa açılırken beyaz parlama önlendi |
-| **Karanlık mod (düzeltme)** | Hata ayıklama | Ekran görüntüsüyle: "Rozetteki yazı boşluğa tam oturmuyor" | İki katmanlı sebep bulundu (taban çizgisi + iki farklı ton); kenarlar tarayıcıda piksel piksel ölçüldü |
-| **Ders kartı** | Kullanılabilirlik | "Düzenle yazısını kaldır, karta tıklayınca düzenlensin" | "Gerilmiş buton" yöntemi; butonlar arasındaki tıklanmayan boşluk testte bulunup düzeltildi |
-| **Yedek güvenliği** | Doğrulama | "Kullanıcı saçma bir dosya yüklerse sorun çıkmasın" | Beyaz liste denetimi; 43 bozuk dosya senaryosu |
-| **Geri tuşu** | Hata ayıklama | "Geri tuşuna basınca uygulamadan atıyor, normal mi?" | Sebep açıklandı, seçenekler arasından ek paketsiz kendi hook'umuzu seçtim |
-| **Sınav takvimi** | Bileşen + algoritma | "Sınav takvimi diye bir kısım olsun" | Aylık ızgara; geri dönünce ayın sıfırlanması hatası bulunup düzeltildi |
-| **Sistem teması** | Deneme → geri alma | "Site sistem temasını takip etsin" | Eklendi, ama kendi tarayıcımda beklediğim gibi çalışmadı; özelliği **kaldırma kararı verdim** ve commit geri alındı |
-| **Dokümantasyon** | README | "README'yi yaz" | Bu dosya, tuttuğum yapay zeka günlüğünden hazırlandı |
+**Yapay zekanın yanıldığı yerler:** İlk planlayıcı bir güne 15 saat yükleyip sonraki günleri boş
+bırakıyordu; haftalık planda "sınava kalan gün" her gün aynı yazıyordu. İkisini de ben fark ettim
+ve düzelttirdim. Denediğimiz "sistem teması" özelliği de beklediğim gibi çalışmayınca kaldırıldı.
 
-### Yapay zekanın yanıldığı ve düzeltilen yerler
-
-Yapay zekanın ürettiği her şey doğru değildi; bu yüzden her adımda çalıştırıp denedim:
-
-- **Planlayıcının ilk sürümü** bugün için 15 saatlik plan çıkarıp sonraki günleri boş bırakıyordu.
-  Bunu ben fark ettim; algoritma iki kez yeniden tasarlandı.
-- **Haftalık planda kalan gün** her gün için aynı yazıyordu (hep bugüne göre hesaplanıyordu).
-- **Bir testte beklenen değer yanlış yazılmıştı.** Kod değil, test düzeltildi.
-- Claude bir noktada eski içe aktarma kodunun belirli bir dosyada "çökeceğini" söyledi;
-  testte bunun **doğru olmadığı** görüldü ve düzeltildi.
-- **Sistem teması** özelliği benim tarayıcımda istediğim gibi çalışmadı ve kaldırıldı.
-
-### Nasıl doğrulandı
-
-- **Algoritmalar** (tarih, planlayıcı, takvim, yedek denetimi) Node ile senaryo testlerinden
-  geçirildi. Tarihler İstanbul, New York (yaz saati) ve Auckland saat dilimlerinde denendi.
-- **Arayüz** her değişiklikten sonra tarayıcıda masaüstü ve 375 px mobil genişlikte,
-  aydınlık ve karanlık temada denendi; konsolda hata olmadığı kontrol edildi.
-- Her aşama sonunda `npm run build` çalıştırıldı ve küçük commit'ler atıldı.
+**Doğrulama:** Tarih ve planlama fonksiyonları farklı senaryolarla ve farklı saat dilimlerinde
+test edildi. Arayüz her değişiklikten sonra masaüstü ve mobilde, aydınlık ve karanlık temada
+denendi.
 
 ## 📁 Proje Yapısı
 
