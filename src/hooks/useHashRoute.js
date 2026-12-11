@@ -3,12 +3,19 @@ import { useEffect, useState } from 'react'
 // Basit adres (route) yönetimi. Hangi ekranın açık olduğu adresin # kısmında tutulur:
 //   #/          Panel            #/dersler   Dersler
 //   #/plan      Haftalık plan    #/takvim    Takvim
+//   #/istatistik Çalışma istatistikleri
 //   #/ders/<id> Ders detayı
 // Neden? Ekran değişince tarayıcı geçmişine kayıt düşer: geri/ileri tuşları uygulama içinde
 // çalışır, sayfa yenilenince aynı ekran açılır. # kullandığımız için sunucunun bir şey bilmesi
 // gerekmez (Netlify'da ek ayar yok); # sonrası tarayıcıdan hiç çıkmaz.
 
-const VIEW_PATHS = { dashboard: '/', plan: '/plan', courses: '/dersler', calendar: '/takvim' }
+const VIEW_PATHS = {
+  dashboard: '/',
+  plan: '/plan',
+  courses: '/dersler',
+  calendar: '/takvim',
+  stats: '/istatistik',
+}
 
 // "#/ders/abc" -> { view: 'course', courseId: 'abc' }. Bilinmeyen adres panele düşer.
 function parseHash(hash) {

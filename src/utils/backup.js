@@ -6,6 +6,7 @@
 // Bu yüzden "beyaz liste" yöntemi: sadece bildiğimiz alanları, doğru tipte ve formdaki kurallara
 // uyuyorsa alıyoruz. Geri kalan her şey atılır. Hatalı ders/konu atlanır ve sayısı bildirilir.
 import { DATA_VERSION, validateCourse, validateTopic } from './dataModel'
+import { validateStudyLog } from './studyLog'
 import { parseLocalDate, startOfToday, toISODate } from './dateHelpers'
 
 // Makul sınırlar: gerçek bir yedek birkaç KB'tır. Çok büyük dosya sayfayı dondurabilir ve
@@ -14,6 +15,7 @@ export const MAX_BACKUP_BYTES = 1024 * 1024 // 1 MB
 const MAX_COURSES = 100
 const MAX_TOPICS_PER_COURSE = 200
 const MAX_ID_LENGTH = 100
+const MAX_STUDY_LOGS = 5000
 
 // Yedek dosyasının adı: "planlayici-yedek-2026-12-07.json"
 export function backupFileName(today = startOfToday()) {
@@ -77,8 +79,40 @@ function sanitizeCourse(course, seenTopicIds) {
   }
 }
 
+// Tek bir çalışma kaydını kontrol eder. courseIds: yedekten ALINAN derslerin id'leri;
+// alınmayan (hatalı) bir derse ait kayıt da atılır.
+function sanitizeStudyLog(log, courseIds) {
+  if (!isPlainObject(log) || !isValidId(log.id)) return null
+  const { courseId, date, minutes } = log
+  if (typeof courseId !== 'string' || typeof date !== 'string' || typeof minutes !== 'number') {
+    return null
+  }
+  if (!courseIds.has(courseId)) return null
+  if (Object.keys(validateStudyLog({ courseId, date, minutes })).length > 0) return null
+  return { id: log.id, courseId, date, minutes }
+}
+
+// Çalışma kayıtlarını toplu kontrol eder. Dönen: { studyLogs, skipped }.
+// Eski yedeklerde studyLogs alanı olmayabilir; o zaman boş liste.
+function sanitizeStudyLogs(rawLogs, courseIds) {
+  if (rawLogs === undefined) return { studyLogs: [], skipped: 0 }
+  if (!Array.isArray(rawLogs)) throw new Error('Yedekteki çalışma kayıtları bozuk.')
+  if (rawLogs.length > MAX_STUDY_LOGS) {
+    throw new Error(`Yedekte çok fazla çalışma kaydı var (en fazla ${MAX_STUDY_LOGS}).`)
+  }
+  const seenIds = new Set()
+  const studyLogs = []
+  for (const log of rawLogs) {
+    const clean = sanitizeStudyLog(log, courseIds)
+    if (!clean || seenIds.has(clean.id)) continue
+    seenIds.add(clean.id)
+    studyLogs.push(clean)
+  }
+  return { studyLogs, skipped: rawLogs.length - studyLogs.length }
+}
+
 // Dosyadan okunan metni sıkı denetimden geçirir.
-// Dönen: { data, skipped: { courses, topics } }. Kullanılamaz dosyada Türkçe mesajlı hata fırlatır.
+// Dönen: { data, skipped: { courses, topics, studyLogs } }. Kullanılamaz dosyada Türkçe mesajlı hata fırlatır.
 export function parseBackup(text) {
   if (typeof text !== 'string' || text.trim() === '') {
     throw new Error('Dosya boş.')
@@ -124,8 +158,9 @@ export function parseBackup(text) {
     throw new Error('Yedekteki derslerin hiçbiri geçerli değil; hiçbir şey değiştirilmedi.')
   }
 
+  const logs = sanitizeStudyLogs(raw.studyLogs, seenCourseIds)
   return {
-    data: { version: DATA_VERSION, courses, studyLogs: [] },
-    skipped: { courses: skippedCourses, topics: skippedTopics },
+    data: { version: DATA_VERSION, courses, studyLogs: logs.studyLogs },
+    skipped: { courses: skippedCourses, topics: skippedTopics, studyLogs: logs.skipped },
   }
 }

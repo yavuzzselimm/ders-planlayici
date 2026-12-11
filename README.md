@@ -5,7 +5,7 @@ Ders ekle, konuları işaretle, sınava kalan günü gör ve **"Bugün ne çalı
 sınav tarihlerine göre hazırlanmış bir cevap al. Sunucu yok; tüm veriler tarayıcının
 LocalStorage'ında saklanır.
 
-**Canlı demo:** _yakında (Netlify)_
+**Canlı demo:** https://ders-planlayici-yavuz.netlify.app
 
 ![Panel ekranı](docs/screenshots/panel.png)
 
@@ -30,6 +30,9 @@ LocalStorage'ında saklanır.
 - **Haftalık plan:** Bugünden itibaren 7 günün çalışma listesi; her gün için sınava kalan gün o
   güne göre hesaplanır.
 - **Sınav takvimi:** Aylık takvimde sınav günleri, ay geçişi, mobilde sade görünüm.
+- **Çalışma kaydı ve istatistik:** Hangi derse kaç dakika çalıştığını kaydet; son 7 günün
+  derslere göre renklendirilmiş çubuk grafiği, günlük ortalama, üst üste çalışma serisi ve
+  derslere göre toplam süre.
 - **Karanlık mod:** Tercih hatırlanır; ilk açılışta sistemin teması kullanılır.
 - **Yedekleme:** Verileri JSON olarak dışa aktar / içe aktar. İçe aktarılan dosya sıkı biçimde
   denetlenir (boyut, sürüm, alan tipleri, form kuralları); bozuk kayıtlar atlanır.
@@ -99,6 +102,7 @@ gerektiğinde düzelttirdim.
 | **Cilalama** | Silmeden önce onay, JSON yedekleme, karanlık mod, erişilebilirlik | Onay penceresi, yedekleme paneli, karanlık tema |
 | **Hata ayıklama** | Karanlık temada kaymış rozet, geri tuşunun uygulamadan çıkması, hatalı yedek dosyaları | Sebepler bulunup düzeltildi; geri tuşu için ek paket yerine küçük bir hook seçtim |
 | **Ek özellik** | Sınav takvimi ekranı | Aylık takvim görünümü |
+| **İstatistik** | Çalışma süresini kaydetme ve son 7 günü grafikle görme | Kayıt formu, kütüphanesiz çubuk grafik, seri ve ortalama hesapları (farklı saat dilimlerinde test edildi) |
 | **Dokümantasyon** | README ve ekran görüntüleri | Bu dosya |
 
 **Yapay zekanın yanıldığı yerler:** İlk planlayıcı bir güne 15 saat yükleyip sonraki günleri boş
@@ -114,9 +118,9 @@ denendi.
 ```
 src/
 ├─ components/   # Küçük, tek sorumluluklu arayüz parçaları (kart, form, rozet, onay penceresi...)
-├─ pages/        # Ekranlar: Panel, Plan, Dersler, Ders detayı, Takvim
+├─ pages/        # Ekranlar: Panel, Plan, Dersler, Ders detayı, Takvim, İstatistik
 ├─ hooks/        # useLocalStorage, useCourses, useTheme, useHashRoute
-├─ utils/        # Saf fonksiyonlar: planlayıcı, tarih, takvim, yedek, renk
+├─ utils/        # Saf fonksiyonlar: planlayıcı, istatistik, tarih, takvim, yedek, renk
 ├─ App.jsx       # Ekran seçimi ve state
 └─ main.jsx
 docs/screenshots/  # README ekran görüntüleri
@@ -132,13 +136,14 @@ docs/screenshots/  # README ekran görüntüleri
       id, name, color, examDate,          // examDate: "YYYY-MM-DD"
       topics: [{ id, title, done, difficulty, estimatedHours, doneAt }]
     }
-  ]
+  ],
+  studyLogs: [{ id, courseId, date, minutes }]  // çalışma kayıtları
 }
 ```
 
 ## 🔗 Linkler
 
-- **Canlı link:** _yakında (Netlify)_
+- **Canlı link:** https://ders-planlayici-yavuz.netlify.app
 - **GitHub:** https://github.com/yavuzzselimm/ders-planlayici
 
 ## 👤 Geliştirici

@@ -93,7 +93,7 @@ export default function Courses({ courses, onAdd, onUpdate, onDelete, onOpen, da
         title="Ders silinsin mi?"
         message={
           deletingCourse &&
-          `“${deletingCourse.name}” dersi ve ${deletingCourse.topics.length} konusu kalıcı olarak silinecek. Bu işlem geri alınamaz.`
+          `“${deletingCourse.name}” dersi, ${deletingCourse.topics.length} konusu ve bu derse ait çalışma kayıtları kalıcı olarak silinecek. Bu işlem geri alınamaz.`
         }
         onConfirm={confirmDelete}
         onCancel={() => setDeletingId(null)}

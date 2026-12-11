@@ -7,7 +7,7 @@ export default function AppHeader({ activeView, onChangeView, theme, onToggleThe
   return (
     <header className="sticky top-0 z-10 border-b border-white/60 dark:border-white/10 bg-white/70 dark:bg-slate-900/70 backdrop-blur-lg">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <div className="flex items-center gap-3">
+        <div className="order-1 flex items-center gap-3">
           <span
             aria-hidden="true"
             className="grid h-11 w-11 place-items-center rounded-2xl bg-linear-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-xl shadow-lg shadow-violet-500/30"
@@ -23,8 +23,12 @@ export default function AppHeader({ activeView, onChangeView, theme, onToggleThe
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        {/* Mobilde 5 sekme tema düğmesiyle aynı satıra sığmıyor: düğme logonun yanına çıkar,
+            sekmeler alt satırda tam genişlik olur. order-* sınıfları sadece görsel sırayı değiştirir. */}
+        <div className="order-3 w-full sm:order-2 sm:ml-auto sm:w-auto">
           <NavTabs activeView={activeView} onChange={onChangeView} />
+        </div>
+        <div className="order-2 sm:order-3">
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
       </div>

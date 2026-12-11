@@ -11,9 +11,10 @@ function restoreMessage(currentCount, { data, skipped }) {
   const parts = []
   if (skipped.courses > 0) parts.push(`${skipped.courses} ders`)
   if (skipped.topics > 0) parts.push(`${skipped.topics} konu`)
+  if (skipped.studyLogs > 0) parts.push(`${skipped.studyLogs} çalışma kaydı`)
   const skippedNote =
     parts.length > 0 ? ` Yedekteki ${parts.join(' ve ')} hatalı olduğu için alınmayacak.` : ''
-  return `Şu anki ${currentCount} ders silinecek, yerine yedekteki ${data.courses.length} ders gelecek.${skippedNote} Bu işlem geri alınamaz.`
+  return `Şu anki ${currentCount} ders silinecek, yerine yedekteki ${data.courses.length} ders ve ${data.studyLogs.length} çalışma kaydı gelecek.${skippedNote} Bu işlem geri alınamaz.`
 }
 
 // Verileri JSON dosyasına yedekleme ve dosyadan geri yükleme.

@@ -4,6 +4,7 @@ import {
   createCourse,
   createEmptyData,
   createTopic,
+  generateId,
   normalizeData,
 } from '../utils/dataModel'
 import { startOfToday, toISODate } from '../utils/dateHelpers'
@@ -37,10 +38,12 @@ export function useCourses() {
     updateCourse(courseId, (course) => ({ ...course, ...values }))
   }
 
+  // Ders silinince ona ait çalışma kayıtları da silinir; sahipsiz kayıt kalmasın.
   function deleteCourse(courseId) {
     setData((prev) => ({
       ...prev,
       courses: prev.courses.filter((course) => course.id !== courseId),
+      studyLogs: prev.studyLogs.filter((log) => log.courseId !== courseId),
     }))
   }
 
@@ -74,6 +77,19 @@ export function useCourses() {
     updateTopics(courseId, (topics) => topics.filter((topic) => topic.id !== topicId))
   }
 
+  // --- Çalışma kayıtları ---
+  // values: { courseId, date, minutes } (önceden validateStudyLog ile kontrol edilmiş olmalı)
+  function addStudyLog(values) {
+    setData((prev) => ({
+      ...prev,
+      studyLogs: [...prev.studyLogs, { id: generateId(), ...values }],
+    }))
+  }
+
+  function deleteStudyLog(logId) {
+    setData((prev) => ({ ...prev, studyLogs: prev.studyLogs.filter((log) => log.id !== logId) }))
+  }
+
   // --- Yedekleme ---
   // Tüm veriyi yedekten gelenle değiştirir (veri önceden parseBackup ile kontrol edilmiş olmalı).
   function replaceAllData(newData) {
@@ -84,6 +100,9 @@ export function useCourses() {
     data,
     replaceAllData,
     courses: data.courses,
+    studyLogs: data.studyLogs,
+    addStudyLog,
+    deleteStudyLog,
     addCourse,
     editCourse,
     deleteCourse,

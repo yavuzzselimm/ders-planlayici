@@ -1,6 +1,7 @@
 // Veri modeli: sabitler, yeni kayıt oluşturma, doğrulama ve
 // LocalStorage'dan gelen verinin güvenli hale getirilmesi.
 import { parseLocalDate } from './dateHelpers'
+import { normalizeStudyLog } from './studyLog'
 
 export const STORAGE_KEY = 'planlayici-data'
 export const DATA_VERSION = 1
@@ -162,9 +163,11 @@ function normalizeCourse(course) {
 // Uygulama çökmesin diye her zaman beklenen şekle getiriyoruz.
 export function normalizeData(raw) {
   if (!isObject(raw)) return createEmptyData()
-  return {
-    version: DATA_VERSION,
-    courses: Array.isArray(raw.courses) ? raw.courses.map(normalizeCourse).filter(Boolean) : [],
-    studyLogs: Array.isArray(raw.studyLogs) ? raw.studyLogs : [],
-  }
+  const courses = Array.isArray(raw.courses) ? raw.courses.map(normalizeCourse).filter(Boolean) : []
+  // Çalışma kayıtları derslerden SONRA: var olmayan derse ait kayıtlar atılsın.
+  const courseIds = new Set(courses.map((course) => course.id))
+  const studyLogs = Array.isArray(raw.studyLogs)
+    ? raw.studyLogs.map((log) => normalizeStudyLog(log, courseIds)).filter(Boolean)
+    : []
+  return { version: DATA_VERSION, courses, studyLogs }
 }

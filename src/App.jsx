@@ -7,6 +7,7 @@ import CourseDetail from './pages/CourseDetail'
 import Courses from './pages/Courses'
 import Dashboard from './pages/Dashboard'
 import ExamCalendar from './pages/ExamCalendar'
+import Stats from './pages/Stats'
 import WeeklyPlan from './pages/WeeklyPlan'
 
 export default function App() {
@@ -15,6 +16,9 @@ export default function App() {
     data,
     replaceAllData,
     courses,
+    studyLogs,
+    addStudyLog,
+    deleteStudyLog,
     addCourse,
     editCourse,
     deleteCourse,
@@ -28,7 +32,7 @@ export default function App() {
 
   // Hangi ekranın açık olduğu adresten (#/plan, #/ders/<id> ...) okunur; böylece tarayıcının
   // geri/ileri tuşları uygulama içinde çalışır.
-  // route.view: 'dashboard' | 'plan' | 'courses' | 'calendar' | 'course' (ders detayı)
+  // route.view: 'dashboard' | 'plan' | 'courses' | 'calendar' | 'stats' | 'course' (ders detayı)
   const { route, navigate, goBack } = useHashRoute()
   const [calendarMonth, setCalendarMonth] = useState(null) // null = bu ay
   const openCourse =
@@ -84,6 +88,16 @@ export default function App() {
             month={calendarMonth}
             onMonthChange={setCalendarMonth}
             onOpenCourse={openCourseDetail}
+            onGoToCourses={goToCourses}
+          />
+        )
+      case 'stats':
+        return (
+          <Stats
+            courses={courses}
+            studyLogs={studyLogs}
+            onAddLog={addStudyLog}
+            onDeleteLog={deleteStudyLog}
             onGoToCourses={goToCourses}
           />
         )
