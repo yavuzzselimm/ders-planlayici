@@ -1,9 +1,13 @@
 import NavTabs from './NavTabs'
+import PomodoroBadge from './PomodoroBadge'
 import ThemeToggle from './ThemeToggle'
 
 // Üst başlık: logo, uygulama adı ve sekmeler.
 // sticky + backdrop-blur: sayfa kayarken başlık üstte kalır, arkası buzlu cam gibi görünür.
-export default function AppHeader({ activeView, onChangeView, theme, onToggleTheme }) {
+export default function AppHeader({ activeView, onChangeView, theme, onToggleTheme, pomodoro }) {
+  // Pomodoro çalışıyorsa (ve sayacın kendisi ekranda değilse) başlıkta küçük sayaç göster.
+  const showPomodoro = pomodoro.state.status !== 'idle' && activeView !== 'stats'
+
   return (
     <header className="sticky top-0 z-10 border-b border-white/60 dark:border-white/10 bg-white/70 dark:bg-slate-900/70 backdrop-blur-lg">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -28,7 +32,14 @@ export default function AppHeader({ activeView, onChangeView, theme, onToggleThe
         <div className="order-3 w-full sm:order-2 sm:ml-auto sm:w-auto">
           <NavTabs activeView={activeView} onChange={onChangeView} />
         </div>
-        <div className="order-2 sm:order-3">
+        <div className="order-2 flex items-center gap-2 sm:order-3">
+          {showPomodoro && (
+            <PomodoroBadge
+              state={pomodoro.state}
+              remainingMs={pomodoro.remainingMs}
+              onClick={() => onChangeView('stats')}
+            />
+          )}
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
       </div>

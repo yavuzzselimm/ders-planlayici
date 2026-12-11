@@ -33,6 +33,9 @@ LocalStorage'ında saklanır.
 - **Çalışma kaydı ve istatistik:** Hangi derse kaç dakika çalıştığını kaydet; son 7 günün
   derslere göre renklendirilmiş çubuk grafiği, günlük ortalama, üst üste çalışma serisi ve
   derslere göre toplam süre.
+- **Pomodoro sayacı:** 25 dk çalışma, 5 dk mola, 4 çalışmada bir 15 dk uzun mola. Çalışma bitince
+  süre seçili derse otomatik kaydedilir; başka sekmeye geçince ya da sayfa yenilenince sayaç devam
+  eder (kalan süre başlıkta ve sekme adında görünür).
 - **Karanlık mod:** Tercih hatırlanır; ilk açılışta sistemin teması kullanılır.
 - **Yedekleme:** Verileri JSON olarak dışa aktar / içe aktar. İçe aktarılan dosya sıkı biçimde
   denetlenir (boyut, sürüm, alan tipleri, form kuralları); bozuk kayıtlar atlanır.
@@ -103,6 +106,7 @@ gerektiğinde düzelttirdim.
 | **Hata ayıklama** | Karanlık temada kaymış rozet, geri tuşunun uygulamadan çıkması, hatalı yedek dosyaları | Sebepler bulunup düzeltildi; geri tuşu için ek paket yerine küçük bir hook seçtim |
 | **Ek özellik** | Sınav takvimi ekranı | Aylık takvim görünümü |
 | **İstatistik** | Çalışma süresini kaydetme ve son 7 günü grafikle görme | Kayıt formu, kütüphanesiz çubuk grafik, seri ve ortalama hesapları (farklı saat dilimlerinde test edildi) |
+| **Pomodoro** | Çalışmayı bölmeden süre tutan ve bitince otomatik kaydeden bir sayaç | Bitiş anını saklayan sayaç (arka planda da doğru kalır), sayfa yenilense de devam etme, ses dosyasız bildirim sesi |
 | **Dokümantasyon** | README ve ekran görüntüleri | Bu dosya |
 
 **Yapay zekanın yanıldığı yerler:** İlk planlayıcı bir güne 15 saat yükleyip sonraki günleri boş
@@ -119,8 +123,8 @@ denendi.
 src/
 ├─ components/   # Küçük, tek sorumluluklu arayüz parçaları (kart, form, rozet, onay penceresi...)
 ├─ pages/        # Ekranlar: Panel, Plan, Dersler, Ders detayı, Takvim, İstatistik
-├─ hooks/        # useLocalStorage, useCourses, useTheme, useHashRoute
-├─ utils/        # Saf fonksiyonlar: planlayıcı, istatistik, tarih, takvim, yedek, renk
+├─ hooks/        # useLocalStorage, useCourses, useTheme, useHashRoute, usePomodoro
+├─ utils/        # Saf fonksiyonlar: planlayıcı, istatistik, pomodoro, tarih, takvim, yedek, renk
 ├─ App.jsx       # Ekran seçimi ve state
 └─ main.jsx
 docs/screenshots/  # README ekran görüntüleri

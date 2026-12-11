@@ -2,6 +2,7 @@
 // Nasıl çalışır: Çemberin çevresi kadar uzun bir "kesikli çizgi" (strokeDasharray) çiziyoruz.
 // strokeDashoffset ile çizginin ne kadarının boş kalacağını söylüyoruz; %60 ise çevrenin %40'ı boş.
 // trackClassName / textClassName: koyu (gradyan) zeminde beyaz halka kullanabilmek için.
+// children verilirse ortada yüzde yerine o gösterilir (ör. pomodoro saati).
 export default function ProgressRing({
   percent,
   size = 104,
@@ -9,6 +10,7 @@ export default function ProgressRing({
   color = '#4f46e5',
   trackClassName = 'stroke-slate-100',
   textClassName = 'text-2xl text-slate-900 dark:text-slate-100',
+  children,
 }) {
   const safePercent = Math.min(100, Math.max(0, percent))
   const radius = (size - strokeWidth) / 2
@@ -41,7 +43,7 @@ export default function ProgressRing({
         />
       </svg>
       <span className={`absolute inset-0 grid place-items-center font-extrabold ${textClassName}`}>
-        %{safePercent}
+        {children ?? `%${safePercent}`}
       </span>
     </div>
   )

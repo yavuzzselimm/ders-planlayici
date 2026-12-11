@@ -1,13 +1,22 @@
 import CourseTimeList from '../components/CourseTimeList'
 import EmptyState from '../components/EmptyState'
+import PomodoroTimer from '../components/PomodoroTimer'
 import StatTile from '../components/StatTile'
 import StudyLogForm from '../components/StudyLogForm'
 import StudyLogList from '../components/StudyLogList'
 import WeeklyStudyChart from '../components/WeeklyStudyChart'
 import { formatMinutes, summarizeStudy } from '../utils/studyStats'
 
-// İstatistik ekranı: çalışma kaydı ekleme, son 7 günün grafiği, derslere göre süre ve kayıt listesi.
-export default function Stats({ courses, studyLogs, onAddLog, onDeleteLog, onGoToCourses }) {
+// İstatistik ekranı: pomodoro, çalışma kaydı ekleme, son 7 günün grafiği, derslere göre süre ve
+// kayıt listesi.
+export default function Stats({
+  courses,
+  studyLogs,
+  pomodoro,
+  onAddLog,
+  onDeleteLog,
+  onGoToCourses,
+}) {
   if (courses.length === 0) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-8">
@@ -65,17 +74,16 @@ export default function Stats({ courses, studyLogs, onAddLog, onDeleteLog, onGoT
         />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-5">
-        <div className="lg:col-span-2">
+      {/* Geniş ekranda iki sütun: solda sayaç ve elle kayıt, sağda grafik ve kayıtlar.
+          Mobilde hepsi alt alta, bu sırayla. */}
+      <div className="grid items-start gap-6 lg:grid-cols-5">
+        <div className="space-y-6 lg:col-span-2">
+          <PomodoroTimer pomodoro={pomodoro} courses={courses} />
           <StudyLogForm courses={courses} onAdd={onAddLog} />
         </div>
-        <div className="lg:col-span-3">
+        <div className="space-y-6 lg:col-span-3">
           <WeeklyStudyChart days={summary.days} total={summary.total} />
-        </div>
-        <div className="lg:col-span-2">
           <CourseTimeList courseTotals={summary.courseTotals} />
-        </div>
-        <div className="lg:col-span-3">
           <StudyLogList logs={studyLogs} courses={courses} onDelete={onDeleteLog} />
         </div>
       </div>

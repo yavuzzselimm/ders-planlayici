@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import AppHeader from './components/AppHeader'
+import BackgroundBlobs from './components/BackgroundBlobs'
 import { useCourses } from './hooks/useCourses'
 import { pathForCourse, pathForView, useHashRoute } from './hooks/useHashRoute'
+import { usePomodoro } from './hooks/usePomodoro'
 import { useTheme } from './hooks/useTheme'
 import CourseDetail from './pages/CourseDetail'
 import Courses from './pages/Courses'
@@ -29,6 +31,14 @@ export default function App() {
   } = useCourses()
 
   const { theme, toggleTheme } = useTheme()
+
+  // Pomodoro App'te: sekme değişince sayaç durmasın. Çalışma bitince süre kayda eklenir
+  // (ders bu arada silinmişse eklenmez).
+  const pomodoro = usePomodoro((log) => {
+    if (!courses.some((course) => course.id === log.courseId)) return false
+    addStudyLog(log)
+    return true
+  })
 
   // Hangi ekranın açık olduğu adresten (#/plan, #/ders/<id> ...) okunur; böylece tarayıcının
   // geri/ileri tuşları uygulama içinde çalışır.
@@ -96,6 +106,7 @@ export default function App() {
           <Stats
             courses={courses}
             studyLogs={studyLogs}
+            pomodoro={pomodoro}
             onAddLog={addStudyLog}
             onDeleteLog={deleteStudyLog}
             onGoToCourses={goToCourses}
@@ -129,21 +140,14 @@ export default function App() {
   return (
     // isolate: aşağıdaki -z-10 süs katmanı bu kutunun içinde kalsın, sayfanın arkasına kaçmasın
     <div className="relative isolate min-h-screen bg-linear-to-br from-indigo-50 via-white to-fuchsia-50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950 text-slate-900 dark:text-slate-100">
-      {/* Arka plandaki bulanık renk lekeleri (sadece süs). fixed: sayfa kayarken yerinde durur. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden dark:opacity-40"
-      >
-        <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-indigo-300/40 blur-3xl" />
-        <div className="absolute top-1/3 -right-32 h-96 w-96 rounded-full bg-fuchsia-300/30 blur-3xl" />
-        <div className="absolute -bottom-40 left-1/4 h-96 w-96 rounded-full bg-sky-300/30 blur-3xl" />
-      </div>
+      <BackgroundBlobs />
 
       <AppHeader
         activeView={route.view}
         onChangeView={changeView}
         theme={theme}
         onToggleTheme={toggleTheme}
+        pomodoro={pomodoro}
       />
       <main>{renderPage()}</main>
     </div>
